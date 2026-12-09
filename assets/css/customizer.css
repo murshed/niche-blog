@@ -1,0 +1,805 @@
+/*!
+ * Niche Blog Customizer interface.
+ * Every style is scoped to the Customizer sidebar content.
+ */
+
+#customize-controls .wp-full-overlay-sidebar-content {
+	--nb-admin-ink: #1e293b;
+	--nb-admin-muted: #64748b;
+	--nb-admin-line: #e2e8f0;
+	--nb-admin-soft: #f8fafc;
+}
+
+/* Theme panel header. */
+#customize-controls .wp-full-overlay-sidebar-content #accordion-panel-theme_option_panel > h3.accordion-section-title {
+	box-sizing: border-box;
+	margin: 12px 12px 6px;
+	border: 0;
+	border-radius: 14px;
+	background: linear-gradient(135deg, #111827 0%, #243b6b 100%);
+	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-panel-theme_option_panel > h3.accordion-section-title .accordion-trigger {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 16px 18px 16px 46px;
+	border-radius: 14px;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-panel-theme_option_panel > h3.accordion-section-title .accordion-trigger::before {
+	content: "\2726";
+	position: absolute;
+	left: 18px;
+	top: 50%;
+	color: #7dd3fc;
+	font-size: 16px;
+	transform: translateY(-50%);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-panel-theme_option_panel > h3.accordion-section-title .accordion-trigger:hover,
+#customize-controls .wp-full-overlay-sidebar-content #accordion-panel-theme_option_panel > h3.accordion-section-title .accordion-trigger:focus {
+	background: transparent;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-panel-theme_option_panel > h3.accordion-section-title .accordion-trigger:focus-visible {
+	outline: 2px solid #7dd3fc;
+	outline-offset: 2px;
+}
+
+/* Active theme row and Change button. */
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-themes > h3.accordion-section-title {
+	box-sizing: border-box;
+	margin: 12px 12px 6px;
+	padding: 14px;
+	border: 1px solid var(--nb-admin-line);
+	border-radius: 12px;
+	background: #ffffff;
+	box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-themes .customize-action {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--nb-admin-muted);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-themes > h3.accordion-section-title {
+	position: relative;
+	padding-right: 64px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-themes .change-theme {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 22px;
+	margin: 0;
+	padding: 0 9px;
+	border: 1px solid var(--nb-admin-line);
+	border-radius: 6px;
+	background: var(--nb-admin-soft);
+	color: var(--nb-admin-muted);
+	font-size: 10.5px;
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: .02em;
+	text-decoration: none;
+	box-shadow: none;
+	transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-themes .change-theme:hover,
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-themes .change-theme:focus {
+	border-color: var(--nb-admin-accent, #1d6ae0);
+	background: #eff6ff;
+	color: var(--nb-admin-accent, #1d6ae0);
+	box-shadow: none;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-themes .change-theme:focus-visible {
+	outline: 2px solid var(--nb-admin-accent, #1d6ae0);
+	outline-offset: 2px;
+}
+
+/* Theme option sections. */
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-panel-theme_option_panel > .accordion-section > h3.accordion-section-title {
+	box-sizing: border-box;
+	margin: 4px 10px 0;
+	border: 1px solid var(--nb-admin-line);
+	border-radius: 10px;
+	background: var(--nb-admin-soft);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-panel-theme_option_panel > .accordion-section > h3.accordion-section-title .accordion-trigger {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 11px 12px 11px 34px;
+	color: #475569;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-panel-theme_option_panel > .accordion-section > h3.accordion-section-title .accordion-trigger::before {
+	content: "";
+	position: absolute;
+	left: 15px;
+	top: 50%;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #cbd5e1;
+	transform: translateY(-50%);
+	transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-panel-theme_option_panel > .accordion-section.open > h3.accordion-section-title .accordion-trigger::before {
+	background: var(--nb-admin-accent, #1d6ae0);
+	box-shadow: 0 0 0 4px rgba(56, 88, 233, 0.12);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-panel-theme_option_panel > .accordion-section > h3.accordion-section-title .accordion-trigger:hover {
+	background: #f1f5f9;
+	color: var(--nb-admin-ink);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-panel-theme_option_panel > .accordion-section > h3.accordion-section-title .accordion-trigger:focus-visible {
+	outline: 2px solid var(--nb-admin-accent, #1d6ae0);
+	outline-offset: -2px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-panel-theme_option_panel > .accordion-section > .accordion-section-content {
+	box-sizing: border-box;
+	margin: 0 10px 10px;
+	padding: 12px;
+	border: 1px solid var(--nb-admin-line);
+	border-radius: 12px;
+	background: #ffffff;
+	box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-panel-theme_option_panel > .accordion-section > .accordion-section-content > .description,
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-panel-theme_option_panel .panel-description {
+	margin: 0 0 12px;
+	color: var(--nb-admin-muted);
+	font-size: 12px;
+	line-height: 1.55;
+}
+
+/* All controls live as clean, full-width cards inside the sidebar. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control {
+	display: block;
+	float: none;
+	clear: both;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	margin: 0 0 10px;
+	padding: 12px;
+	border: 1px solid #e8edf4;
+	border-radius: 10px;
+	background: #ffffff;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control:hover {
+	border-color: #d5deeb;
+	box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control:last-child {
+	margin-bottom: 0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-title {
+	display: block;
+	margin-bottom: 6px;
+	color: var(--nb-admin-ink);
+	font-size: 13px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .description.customize-control-description {
+	display: block;
+	margin: 6px 0 0;
+	color: var(--nb-admin-muted);
+	font-size: 11.5px;
+	line-height: 1.55;
+}
+
+/* Text fields, selects and textareas. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls input[type="text"],
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls input[type="url"],
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls input[type="email"],
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls input[type="number"],
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls textarea,
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls select {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	min-height: 34px;
+	padding: 7px 10px;
+	border: 1px solid #d7dee8;
+	border-radius: 8px;
+	background: #fbfcfe;
+	color: #1f2937;
+	font-size: 12px;
+	line-height: 1.4;
+	box-shadow: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls textarea {
+	min-height: 78px;
+	resize: vertical;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls input:focus,
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls select:focus,
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls textarea:focus {
+	border-color: var(--nb-admin-accent, #1d6ae0);
+	box-shadow: 0 0 0 3px rgba(56, 88, 233, 0.18);
+	outline: none;
+}
+
+/* Toggle switches. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-checkbox .customize-inside-control-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-checkbox label {
+	order: -1;
+	margin: 0;
+	color: #334155;
+	font-size: 12.5px;
+	font-weight: 600;
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-checkbox input[type="checkbox"] {
+	position: relative;
+	flex: 0 0 42px;
+	width: 42px;
+	height: 23px;
+	margin: 0;
+	border: 0;
+	border-radius: 999px;
+	background: #cbd5e1;
+	appearance: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+	transition: background 0.2s ease;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-checkbox input[type="checkbox"]::after {
+	content: "";
+	position: absolute;
+	left: 3px;
+	top: 3px;
+	width: 17px;
+	height: 17px;
+	border-radius: 50%;
+	background: #ffffff;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+	transition: transform 0.2s ease;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-checkbox input[type="checkbox"]:checked {
+	background: var(--nb-admin-accent, #1d6ae0);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-checkbox input[type="checkbox"]:checked::after {
+	transform: translateX(19px);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-checkbox input[type="checkbox"]:focus-visible {
+	box-shadow: 0 0 0 3px rgba(56, 88, 233, 0.22);
+	outline: none;
+}
+
+/* Radio options. WordPress wraps each choice in .customize-inside-control-row. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-radio .customize-inside-control-row {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0 0 7px;
+	padding: 9px 11px;
+	border: 1px solid var(--nb-admin-line);
+	border-radius: 8px;
+	background: #fbfcfe;
+	color: #475569;
+	font-size: 12.5px;
+	line-height: 1.35;
+	cursor: pointer;
+	transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-radio .customize-inside-control-row:last-child {
+	margin-bottom: 0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-radio .customize-inside-control-row:hover {
+	border-color: #bfdbfe;
+	background: #f8fafc;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-radio input[type="radio"] {
+	flex: 0 0 auto;
+	margin: 0;
+	accent-color: var(--nb-admin-accent, #1d6ae0);
+	cursor: pointer;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-radio label {
+	flex: 1 1 auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: inherit;
+	font-weight: 500;
+	line-height: inherit;
+	cursor: pointer;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-radio .customize-inside-control-row:has(input:checked) {
+	border-color: var(--nb-admin-accent, #1d6ae0);
+	background: #eff6ff;
+	color: #1650b0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-radio .customize-inside-control-row:has(input:checked) label {
+	font-weight: 700;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-radio input:focus-visible + label {
+	outline: 2px solid var(--nb-admin-accent, #1d6ae0);
+	outline-offset: 2px;
+}
+
+/* Range sliders. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls input[type="range"] {
+	width: 100%;
+	accent-color: var(--nb-admin-accent, #1d6ae0);
+}
+
+/* Color pickers. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-color .color-picker {
+	display: flex;
+	align-items: center;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-color .wp-picker-container {
+	width: 100%;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-color .wp-color-result {
+	height: 32px;
+	margin: 0 6px 0 0;
+	border: 1px solid #d7dee8;
+	border-radius: 8px;
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-color input[type="text"].wp-color-picker {
+	width: 100%;
+	max-width: 100%;
+	margin-top: 8px;
+}
+
+/* Visual color profile cards. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-nb_profile .nb-profile-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	margin-top: 12px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-profile-option {
+	position: relative;
+	display: block;
+	min-width: 0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-profile-option input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-profile-card {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 7px;
+	width: 100%;
+	padding: 8px;
+	border: 1px solid var(--nb-admin-line);
+	border-radius: 10px;
+	background: #ffffff;
+	color: #475569;
+	font-size: 11.5px;
+	font-weight: 700;
+	line-height: 1.25;
+	cursor: pointer;
+	transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-profile-card:hover {
+	transform: translateY(-1px);
+	border-color: #93c5fd;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-profile-swatches {
+	display: flex;
+	gap: 2px;
+	height: 22px;
+	overflow: hidden;
+	border: 1px solid rgba(15, 23, 42, 0.08);
+	border-radius: 6px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-profile-swatches span {
+	flex: 1;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-profile-option input:checked + .nb-profile-card {
+	border-color: var(--nb-admin-accent, #1d6ae0);
+	background: #eff6ff;
+	color: #1650b0;
+	box-shadow: 0 0 0 3px rgba(56, 88, 233, 0.14);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-profile-option input:checked + .nb-profile-card::after {
+	content: "\2713";
+	position: absolute;
+	top: 5px;
+	right: 7px;
+	color: var(--nb-admin-accent, #1d6ae0);
+	font-size: 13px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-profile-option input:focus-visible + .nb-profile-card {
+	outline: 2px solid var(--nb-admin-accent, #1d6ae0);
+	outline-offset: 2px;
+}
+
+/* Reset settings control. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-nb_reset {
+	border-color: #dbe4f0;
+	background: linear-gradient(180deg, #ffffff 0%, var(--nb-admin-soft) 100%);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-reset-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 34px;
+	padding: 0 14px;
+	border: 1px solid #d7dee8;
+	border-radius: 999px;
+	background: #ffffff;
+	color: #475569;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1;
+	cursor: pointer;
+	transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-reset-button .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-reset-button:hover,
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-reset-button:focus-visible {
+	border-color: var(--nb-admin-accent, #1d6ae0);
+	background: var(--nb-admin-accent, #1d6ae0);
+	color: #ffffff;
+	outline: none;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .nb-reset-status {
+	display: block;
+	min-height: 1em;
+	margin-top: 8px;
+	color: #0f766e;
+	font-size: 11px;
+	line-height: 1.45;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-notifications-container {
+	margin-top: 6px;
+}
+
+
+/* Top-level Reset Settings section. */
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-section_reset_settings > h3.accordion-section-title {
+	box-sizing: border-box;
+	margin: 14px 12px 6px;
+	border: 1px solid #dbe4f0;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #f8fafc 0%, #eaf2ff 100%);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-section_reset_settings > h3.accordion-section-title .accordion-trigger {
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 13px 14px 13px 34px;
+	color: #1650b0;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-section_reset_settings > h3.accordion-section-title .accordion-trigger::before {
+	content: "\21BA";
+	position: absolute;
+	left: 14px;
+	top: 50%;
+	color: var(--nb-admin-accent, #1d6ae0);
+	font-size: 14px;
+	transform: translateY(-50%);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-section_reset_settings > h3.accordion-section-title .accordion-trigger:hover {
+	background: rgba(238, 242, 255, 0.85);
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-section_reset_settings > h3.accordion-section-title .accordion-trigger:focus-visible {
+	outline: 2px solid var(--nb-admin-accent, #1d6ae0);
+	outline-offset: -2px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-section_reset_settings {
+	box-sizing: border-box;
+	margin: 0 10px 16px;
+	padding: 12px;
+	border: 1px solid #e5eaf1;
+	border-radius: 12px;
+	background: #ffffff;
+	box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+
+/* Live range values. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-range .nb-range-value {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 58px;
+	margin: 8px 0 0;
+	padding: 3px 8px;
+	border: 1px solid #dbe4f0;
+	border-radius: 999px;
+	background: #eff6ff;
+	color: #1650b0;
+	font-size: 11px;
+	font-weight: 800;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+/* Social Icons section. */
+#customize-controls .wp-full-overlay-sidebar-content #accordion-section-social > h3.accordion-section-title {
+	background: linear-gradient(135deg, #f8fafc 0%, #eaf2ff 100%);
+	border-color: #dbe4f0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social .customize-control-url {
+	border-color: #e2e8f0;
+	background: #fff;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social .customize-control-url label.customize-control-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social .customize-control-url label.customize-control-title::before {
+	content: "\f325";
+	font-family: dashicons;
+	font-size: 16px;
+	line-height: 1;
+	color: #1d6ae0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social #customize-control-social_facebook label::before { content: "\f304"; }
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social #customize-control-social_twitter label::before { content: "\f301"; }
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social #customize-control-social_instagram label::before { content: "\f12d"; }
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social #customize-control-social_github label::before { content: "\f325"; }
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social #customize-control-social_linkedin label::before { content: "\f18d"; }
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social #customize-control-social_youtube label::before { content: "\f19b"; }
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social #customize-control-social_tiktok label::before { content: "\f488"; }
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social input[type="url"] {
+	border-radius: 9px;
+	background: #fbfcfe;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #sub-accordion-section-social input[type="url"]:focus {
+	border-color: #1d6ae0;
+	box-shadow: 0 0 0 3px rgba(29, 106, 224, 0.15);
+	outline: none;
+}
+
+
+/* PRO note (locked option). */
+#customize-controls .nb-pro-note { position: relative; padding: 12px 12px 12px 14px; border: 1px dashed #b6c2d4; border-left: 3px solid #f79009; border-radius: 10px; background: #fffaf0; }
+#customize-controls .nb-pro-note-lock { position: absolute; top: 10px; right: 10px; color: #b54708; }
+#customize-controls .nb-pro-note .customize-control-title { margin-right: 24px; }
+#customize-controls .nb-pro-note-badge { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #f79009; color: #fff; font-size: 10px; font-weight: 800; line-height: 16px; vertical-align: middle; }
+#customize-controls .nb-pro-note-link { margin-top: 8px; }
+
+/* Per-option reset link. */
+#customize-controls .customize-control .nb-field-reset {
+	display: inline-flex; align-items: center; gap: 3px; float: right; margin: 4px 0 0; padding: 1px 8px 1px 5px; border: 0; border-radius: 999px;
+	background: transparent; color: #787c82; font-size: 11px; font-weight: 600; line-height: 18px; cursor: pointer;
+}
+#customize-controls .customize-control .nb-field-reset[hidden] { display: none; }
+#customize-controls .customize-control .nb-field-reset .dashicons { width: 14px; height: 14px; font-size: 14px; }
+#customize-controls .customize-control .nb-field-reset:hover,
+#customize-controls .customize-control .nb-field-reset:focus-visible { background: #f0f0f1; color: var(--nb-admin-accent, #2271b1); }
+#customize-controls .customize-control::after { content: ""; display: table; clear: both; }
+
+/* Slider control (logo size) */
+.nb-slider-row { display: flex; align-items: center; gap: 8px; }
+.nb-slider-input { flex: 1; min-width: 0; margin: 0; }
+.nb-slider-value { min-width: 48px; font-size: 12px; font-weight: 600; text-align: right; }
+.nb-slider-reset { font-size: 12px; }
+.nb-slider-control .description { margin-top: 6px; }
+
+
+/* Draggable social fields. */
+#customize-controls #customize-control-social_order { display: none !important; }
+#customize-controls .nb-social-sortable { position: relative; box-sizing: border-box; margin: 0 0 10px; padding: 12px 12px 12px 14px; border: 1px solid #dcdcde; border-left: 3px solid var(--nb-admin-accent, #2271b1); border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(15, 23, 42, .05); transition: box-shadow .15s ease, border-color .15s ease; }
+#customize-controls .nb-social-sortable:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, .1); }
+#customize-controls .nb-social-sortable.ui-sortable-helper { box-shadow: 0 12px 28px rgba(15, 23, 42, .25); border-color: var(--nb-admin-accent, #2271b1); }
+#customize-controls .nb-drag-placeholder { box-sizing: border-box; margin: 0 0 10px; border: 2px dashed var(--nb-admin-accent, #2271b1); border-radius: 10px; background: rgba(34, 113, 177, .06); list-style: none; visibility: visible !important; }
+#customize-controls .nb-drag-tools { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 2px; z-index: 2; }
+#customize-controls .nb-drag-tools button { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: #f0f0f1; color: #2c3338; cursor: pointer; }
+#customize-controls .nb-drag-tools button:hover:not(:disabled) { background: #e0e7ff; }
+#customize-controls .nb-drag-tools button:focus-visible { outline: 2px solid var(--nb-admin-accent, #2271b1); outline-offset: 1px; }
+#customize-controls .nb-drag-tools button:disabled { opacity: .3; cursor: default; }
+#customize-controls .nb-drag-tools .dashicons { width: 18px; height: 18px; font-size: 18px; }
+#customize-controls .nb-drag-handle { display: inline-grid; place-items: center; width: 26px; height: 24px; border-radius: 6px; background: #f0f0f1; color: #50575e; cursor: grab; }
+#customize-controls .nb-drag-handle:hover { background: #e0e7ff; color: var(--nb-admin-accent, #2271b1); }
+#customize-controls .ui-sortable-helper .nb-drag-handle { cursor: grabbing; }
+#customize-controls .nb-social-sortable .customize-control-title { margin-right: 86px; }
+
+/* PRO card at the top of Niche Blog Options. */
+#customize-controls .nb-pro-card { position: relative; display: grid; gap: 8px; margin: 14px 0 4px; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #312e81, #4338ca 55%, #1d4ed8); color: #e0e7ff; box-shadow: 0 8px 20px rgba(49, 46, 129, .3); font-style: normal; }
+#customize-controls .nb-pro-card-badge { justify-self: start; padding: 1px 9px; border-radius: 999px; background: #f79009; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .06em; line-height: 18px; }
+#customize-controls .nb-pro-card-title { color: #fff; font-size: 16px; line-height: 1.3; }
+#customize-controls .nb-pro-card-text { color: #e0e7ff; font-size: 12px; line-height: 1.5; }
+#customize-controls .nb-pro-card-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+#customize-controls .nb-pro-card-list li { position: relative; margin: 0; padding-left: 20px; color: #fff; font-size: 12px; line-height: 1.45; }
+#customize-controls .nb-pro-card-list li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: #fde68a; font-weight: 800; }
+#customize-controls .nb-pro-card .nb-pro-card-cta { justify-self: stretch; margin-top: 4px; padding: 4px 12px; border: 0; background: #fff; color: #312e81; font-weight: 800; text-align: center; text-shadow: none; box-shadow: 0 4px 12px rgba(15, 23, 42, .25); }
+#customize-controls .nb-pro-card .nb-pro-card-cta:hover { background: #fef3c7; color: #312e81; }
+#customize-controls .nb-pro-card .nb-pro-card-cta:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
+#customize-controls .nb-pro-note-inline { margin-top: 12px; }
+
+/* Show the Niche Blog Options description (with the PRO card) without clicking the help icon. */
+#customize-controls #sub-accordion-panel-theme_option_panel .customize-panel-description { display: block !important; }
+#customize-controls #sub-accordion-panel-theme_option_panel .customize-help-toggle { display: none; }
+
+/* PRO card preview screenshot. */
+.nb-pro-card-shot { display: block; position: relative; margin: 10px 0 12px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.35); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.nb-pro-card-shot img { display: block; width: 100%; height: auto; }
+.nb-pro-card-shot span { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.65); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+
+/* Compact PRO card: one row, features behind "Show all features". */
+#customize-controls .nb-pro-card { gap: 6px; margin: 10px 0 2px; padding: 10px 12px; border-radius: 10px; box-shadow: 0 4px 12px rgba(49, 46, 129, .25); }
+#customize-controls .nb-pro-card-head { display: flex; align-items: center; gap: 8px; }
+#customize-controls .nb-pro-card-title { flex: 1; font-size: 13px; }
+#customize-controls .nb-pro-card .nb-pro-card-cta { display: inline-block; flex: none; margin: 0; padding: 2px 12px; border-radius: 999px; background: #fff; color: #312e81; font-size: 12px; font-weight: 800; line-height: 20px; text-decoration: none; box-shadow: none; }
+#customize-controls .nb-pro-card-more summary { cursor: pointer; color: #c7d2fe; font-size: 12px; list-style: none; padding: 2px 0; }
+#customize-controls .nb-pro-card-more summary::-webkit-details-marker { display: none; }
+#customize-controls .nb-pro-card-more summary::after { content: " \25BE"; }
+#customize-controls .nb-pro-card-more[open] summary::after { content: " \25B4"; }
+#customize-controls .nb-pro-card-more[open] summary { margin-bottom: 6px; }
+#customize-controls .nb-pro-card-more .nb-pro-card-text { display: block; margin-bottom: 4px; }
+
+/* Site Identity: grouped headings. */
+#customize-controls .nb-heading-control { display: grid; gap: 3px; margin: 10px -12px 2px; padding: 12px 12px 10px; border-top: 1px solid #dcdcde; border-bottom: 1px solid #dcdcde; background: #f6f7f7; }
+#customize-controls .nb-heading-title { display: flex; align-items: center; gap: 8px; color: #1d2327; font-size: 13px; font-weight: 700; }
+#customize-controls .nb-heading-title .dashicons { width: 18px; height: 18px; color: #2563eb; font-size: 18px; }
+#customize-controls .nb-heading-desc { color: #646970; font-size: 12px; font-style: normal; line-height: 1.45; }
+#customize-controls #customize-control-identity_heading_logo .nb-heading-control { margin-top: -6px; border-top: 0; }
+
+/* Polish: media previews stay compact so the panel does not turn into a long scroll. */
+#customize-control-logo_dark .attachment-media-view .thumbnail-image img,
+#customize-control-custom_logo .attachment-media-view .thumbnail-image img {
+	display: block;
+	max-width: 100%;
+	max-height: 90px;
+	margin: 0 auto 0 0;
+	object-fit: contain;
+}
+
+/* Toggle rows: label left, switch pinned right, help text full width below. Same grid for every toggle. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls li.customize-control.customize-control-checkbox .customize-inside-control-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 42px;
+	grid-template-areas: "label switch" "help help";
+	align-items: center;
+	gap: 4px 14px;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls li.customize-control.customize-control-checkbox .customize-inside-control-row label {
+	grid-area: label;
+	order: 0;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls li.customize-control.customize-control-checkbox .customize-inside-control-row input[type="checkbox"] {
+	grid-area: switch;
+	justify-self: end;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls li.customize-control.customize-control-checkbox .customize-inside-control-row .description,
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls li.customize-control.customize-control-checkbox .customize-inside-control-row .customize-control-description {
+	grid-area: help;
+	margin: 0;
+	color: #64748b;
+	font-size: 12px;
+	font-style: normal;
+	line-height: 1.5;
+}
+
+/* PRO card: the toggle label says what the next click does. */
+#customize-controls .nb-pro-card-more .nb-when-open,
+#customize-controls .nb-pro-card-more[open] .nb-when-closed { display: none; }
+#customize-controls .nb-pro-card-more[open] .nb-when-open { display: inline; }
+
+/* Dropdowns: a visible chevron so selects read as dropdowns, not text fields. */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls select {
+	padding-right: 30px;
+	background-color: #fbfcfe;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 11px center;
+	background-size: 11px 7px;
+	appearance: none;
+	-webkit-appearance: none;
+	cursor: pointer;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls select:hover {
+	border-color: #b6c2d3;
+}
+
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls select:focus {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5' fill='none' stroke='%231d6ae0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}

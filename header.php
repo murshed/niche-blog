@@ -11,7 +11,7 @@
 
 ?>
 <!doctype html>
-<html <?php language_attributes(); ?> lang="<?php echo esc_attr( get_bloginfo( 'language' ) ); ?>">
+<html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,37 +20,43 @@
 	<?php wp_head(); ?>
 </head>
 
-<body <?php body_class(); ?>>
+<body <?php body_class(); ?><?php niche_blog_schema_attr( 'body' ); ?>>
 
-<?php do_action( 'wp_body_open' ); ?>
+<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'niche-blog' ); ?></a>
+
+<?php wp_body_open(); ?>
 
 <div id="page" class="site">
-	<a class="skip-link screen-reader-text" href="#content"><?php esc_html_e( 'Skip to content', 'niche-blog' ); ?></a>
 
-	<?php if( is_front_page() || !is_paged() ) {
+	<?php if ( is_front_page() || ( is_home() && ! is_paged() ) ) {
 		get_template_part( 'inc/header', 'image' );
 	} ?>
 	
-	<header id="masthead" class="site-header">
+	<header id="masthead" class="site-header <?php echo esc_attr( 'header-layout-' . get_theme_mod( 'header_layout', 'left' ) ); ?>"<?php niche_blog_schema_attr( 'header' ); ?>>
 		<div class="site-branding">
-			<div class="container">
+			<div class="<?php echo esc_attr( niche_blog_get_container_class() ); ?>">
 				<div class="site-branding-logo">
 					<?php the_custom_logo(); ?>
 				</div><!-- .site-branding-logo -->
 
+				<?php
+				$niche_blog_show_title   = (bool) get_theme_mod( 'show_site_title', true );
+				$niche_blog_show_tagline = (bool) get_theme_mod( 'show_tagline', true );
+				$niche_blog_title_class  = $niche_blog_show_title ? 'site-title' : 'site-title screen-reader-text';
+				?>
 				<div class="site-branding-text">
 					<?php if ( is_front_page() ) : ?>
-						<h1 class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
+						<h1 class="<?php echo esc_attr( $niche_blog_title_class ); ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></h1>
 					<?php else : ?>
-						<p class="site-title"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
+						<p class="<?php echo esc_attr( $niche_blog_title_class ); ?>"><a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a></p>
 					<?php endif; ?>
 
 					<?php
 					$description = get_bloginfo( 'description', 'display' );
 
-					if ( $description || is_customize_preview() ) :
+					if ( $niche_blog_show_tagline && ( $description || is_customize_preview() ) ) :
 						?>
-						<p class="site-description"><?php echo esc_html( $description ); ?></p>
+						<p class="site-identity-description"><?php echo esc_html( $description ); ?></p>
 					<?php endif; ?>
 				</div><!-- .site-branding-text -->
 			</div><!-- .container -->
@@ -59,35 +65,22 @@
 		<!-- Social Icons -->
 		<div class="col-md-4 col-sm-4 col-xs-3">
 					<ul class="social-header clearfix">
-						<?php if( get_theme_mod( 'social_facebook' )): ?>
-							<li><a href="<?php echo esc_url( get_theme_mod( 'social_facebook' ) ); ?>" class="facebook"><i class="fa-brands fa-facebook"></i></a></li>
-						<?php endif; ?>
-						<?php if( get_theme_mod( 'social_twitter' )): ?>
-							<li><a href="<?php echo esc_url( get_theme_mod( 'social_twitter' ) ); ?>" class="twitter"><i class="fa-brands fa-twitter"></i></a></li>
-						<?php endif; ?>
-						<?php if( get_theme_mod( 'social_instagram' )): ?>
-							<li><a href="<?php echo esc_url( get_theme_mod( 'social_instagram' ) ); ?>" class="instagram"><i class="fa-brands fa-instagram"></i></a></li>
-						<?php endif; ?>
-						<?php if( get_theme_mod( 'social_github' )): ?>
-							<li><a href="<?php echo esc_url( get_theme_mod( 'social_github' ) ); ?>" class="github"><i class="fa-brands fa-github"></i></a></li>
-						<?php endif; ?>
-						<?php if( get_theme_mod( 'social_youtube' )): ?>
-							<li><a href="<?php echo esc_url( get_theme_mod( 'social_youtube' ) ); ?>" class="youtube"><i class="fa-brands fa-youtube"></i></a></li>
-						<?php endif; ?>
-						<?php if( get_theme_mod( 'social_tiktok' )): ?>
-							<li><a href="<?php echo esc_url( get_theme_mod( 'social_tiktok' ) ); ?>" class="youtube"><i class="fa-brands fa-tiktok"></i></a></li>
-						<?php endif; ?>
+						<?php niche_blog_output_social_icons(); ?>
 					</ul>
 				</div>
-		
-		<nav id="site-navigation" class="main-navigation navigation-menu">
-			<div class="container">
-				<button aria-label="menu" class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" role="button">
+
+		<div class="nb-header-actions">
+			<?php do_action( 'niche_blog_header_actions' ); ?>
+		</div>
+
+		<nav id="site-navigation" class="main-navigation niche-blog-navigation-menu" aria-label="<?php esc_attr_e( 'Primary menu', 'niche-blog' ); ?>"<?php niche_blog_schema_attr( 'nav' ); ?>>
+			<div class="<?php echo esc_attr( niche_blog_get_container_class() ); ?>">
+				<button aria-label="<?php esc_attr_e( 'Menu', 'niche-blog' ); ?>" class="primary-menu-toggle" aria-controls="primary-menu" aria-expanded="false">
 					<?php
 						echo niche_blog_get_svg( array( 'icon' => 'bars' ) );
 						echo niche_blog_get_svg( array( 'icon' => 'close' ) );
 					?>
-					<span aria-label="menu" class="primary-menu-label"><?php esc_html_e( 'Menu', 'niche-blog' ); ?></span>
+					<span class="primary-menu-label"><?php esc_html_e( 'Menu', 'niche-blog' ); ?></span>
 				</button>
 
 				<?php
@@ -103,6 +96,8 @@
 
 	</header><!-- #masthead -->
 
-	<div id="content" class="site-content">
+	<?php do_action( 'niche_blog_before_main' ); ?>
+
+	<div id="content" class="site-content" tabindex="-1">
 		
 

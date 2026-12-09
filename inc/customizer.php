@@ -11,17 +11,69 @@
  * @param WP_Customize_Manager $wp_customize Theme Customizer object.
  */
 function niche_blog_customize_register( $wp_customize ) {
-	$wp_customize->get_setting( 'blogname' )->transport         = 'postMessage';
-	$wp_customize->get_setting( 'blogdescription' )->transport  = 'postMessage';
-	$wp_customize->get_setting( 'header_textcolor' )->transport = 'postMessage';
+	$postmessage_settings = array( 'blogname', 'blogdescription', 'header_textcolor' );
+
+	foreach ( $postmessage_settings as $setting_id ) {
+		$setting = $wp_customize->get_setting( $setting_id );
+
+		if ( $setting ) {
+			$setting->transport = 'postMessage';
+		}
+	}
 
 	// Load sanitize functions.
-	include get_template_directory() . '/inc/sanitize.php';
+	require_once get_theme_file_path( 'inc/sanitize.php' );
 
-	include get_template_directory() . '/inc/upsell/upsell-section.php';
+	// Load the visual color profile control.
+	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-profile-control.php' );
+
+	// Load the reset settings control.
+	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-reset-control.php' );
+
+	// Load the PRO note control (shown in place of PRO-only options).
+	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-pro-note-control.php' );
+
+	// Load the social icon order control.
+	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-social-order-control.php' );
+
+	// Load the heading control (groups options inside a section).
+	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-heading-control.php' );
+
+	// Load the slider control (logo size).
+	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-slider-control.php' );
 
 	// Load theme options.
-	include get_template_directory() . '/inc/customizer/niche-blog-theme-options.php';
+	include get_theme_file_path( 'inc/customizer/niche-blog-theme-options.php' );
+
+	// Load extra options (SEO & AI, announcement bar, content extras).
+	include get_theme_file_path( 'inc/customizer/niche-blog-extra-options.php' );
+
+	// Logo size, site title and tagline switches, header size and the 404 page.
+	include get_theme_file_path( 'inc/customizer/niche-blog-header-404-options.php' );
+
+	// Arrange every control into task-based categories.
+	include get_theme_file_path( 'inc/customizer/niche-blog-organize.php' );
+
+	// PRO options: replace their controls with a short note when the PRO plugin is not active.
+	niche_blog_pro_lock_customizer( $wp_customize );
+
+	// Remember theme option defaults for the reset control.
+	global $niche_blog_reset_defaults;
+	$niche_blog_reset_defaults = array();
+
+	foreach ( $wp_customize->controls() as $niche_blog_control ) {
+		$niche_blog_section = $wp_customize->get_section( $niche_blog_control->section );
+
+		if ( ! $niche_blog_section || 'theme_option_panel' !== $niche_blog_section->panel ) {
+			continue;
+		}
+
+		foreach ( $niche_blog_control->settings as $niche_blog_setting ) {
+			if ( 'theme_mod' === $niche_blog_setting->type ) {
+				$niche_blog_reset_defaults[ $niche_blog_setting->id ] = $niche_blog_setting->default;
+			}
+		}
+	}
 
 	if ( isset( $wp_customize->selective_refresh ) ) {
 		$wp_customize->selective_refresh->add_partial( 'blogname', array(
@@ -29,26 +81,10 @@ function niche_blog_customize_register( $wp_customize ) {
 			'render_callback' => 'niche_blog_customize_partial_blogname',
 		) );
 		$wp_customize->selective_refresh->add_partial( 'blogdescription', array(
-			'selector'        => '.site-description',
+			'selector'        => '.site-identity-description',
 			'render_callback' => 'niche_blog_customize_partial_blogdescription',
 		) );
 	}
-
-	$wp_customize->register_section_type( 'niche_blog_Customize_Upsell_Section' );
-
-	// Register section.
-	$wp_customize->add_section(
-		new niche_blog_Customize_Upsell_Section(
-			$wp_customize,
-			'theme_upsell',
-			array(
-				'title'    => esc_html__( 'Niche Blog Extended', 'niche-blog' ),
-				'pro_text' => esc_html__( 'Buy Pro', 'niche-blog' ),
-				'pro_url'  => 'https://fahimm.com/downloads/niche-blog-pro/',
-				'priority' => 10,
-			)
-		)
-	);
 }
 add_action( 'customize_register', 'niche_blog_customize_register' );
 
@@ -71,22 +107,108 @@ function niche_blog_customize_partial_blogdescription() {
 }
 
 /**
+ * Enqueue Customizer controls for color profile presets.
+ *
+ * @return void
+ */
+function niche_blog_customize_controls_js() {
+	$palette = niche_blog_color_profile_palette( get_theme_mod( 'color_profile', 'default' ) );
+
+	wp_enqueue_style(
+		'niche-blog-customizer-ui',
+		get_theme_file_uri( 'assets/css/customizer.css' ),
+		array( 'customize-controls' ),
+		niche_blog_asset_version( 'assets/css/customizer.css' )
+	);
+
+	wp_add_inline_style(
+		'niche-blog-customizer-ui',
+		':root{--nb-admin-accent:' . sanitize_hex_color( $palette['light']['accent'] ) . ';}'
+	);
+
+	wp_enqueue_script(
+		'niche-blog-customizer-controls',
+		get_theme_file_uri( 'assets/js/customizer-controls.js' ),
+		array( 'customize-controls', 'jquery-ui-sortable' ),
+		niche_blog_asset_version( 'assets/js/customizer-controls.js' ),
+		true
+	);
+
+	wp_enqueue_script(
+		'niche-blog-customizer-field-reset',
+		get_theme_file_uri( 'assets/js/customizer-field-reset.js' ),
+		array( 'customize-controls' ),
+		niche_blog_asset_version( 'assets/js/customizer-field-reset.js' ),
+		true
+	);
+
+	wp_localize_script(
+		'niche-blog-customizer-field-reset',
+		'nicheBlogFieldReset',
+		array(
+			'label' => __( 'Reset', 'niche-blog' ),
+			'title' => __( 'Restore the default value', 'niche-blog' ),
+		)
+	);
+
+	$profiles = array();
+
+	foreach ( niche_blog_color_profiles() as $slug => $profile ) {
+		$profiles[ $slug ] = array(
+			'label' => $profile['label'],
+			'light' => $profile['light'],
+		);
+	}
+
+	global $niche_blog_reset_defaults;
+	$niche_blog_reset_settings = is_array( $niche_blog_reset_defaults ) ? $niche_blog_reset_defaults : array();
+
+	wp_localize_script(
+		'niche-blog-customizer-controls',
+		'nicheBlogColorProfiles',
+		array(
+			'profiles' => $profiles,
+			'reset'    => $niche_blog_reset_settings,
+			'strings'  => array(
+				'resetConfirm' => __( 'Reset all Niche Blog options to their defaults?', 'niche-blog' ),
+				'resetDone'    => __( 'Settings reset. Click Save & Publish to apply.', 'niche-blog' ),
+			),
+			'map'      => array(
+				'accent'  => 'design_accent',
+				'bg'      => 'color_bg',
+				'bg_soft' => 'color_bg_soft',
+				'text'    => 'color_text',
+				'muted'   => 'color_muted',
+				'border'  => 'color_border',
+				'card'    => 'color_card',
+			),
+		)
+	);
+}
+add_action( 'customize_controls_enqueue_scripts', 'niche_blog_customize_controls_js' );
+
+/**
  * Binds JS handlers to make Theme Customizer preview reload changes asynchronously.
  */
 function niche_blog_customize_preview_js() {
-	wp_enqueue_script( 'niche-blog-customizer', get_template_directory_uri() . '/assets/js/customizer.js', array( 'customize-preview' ), '20230101', true );
+	wp_enqueue_script( 'niche-blog-customizer', get_theme_file_uri( 'assets/js/customizer.js' ), array( 'customize-preview' ), niche_blog_asset_version( 'assets/js/customizer.js' ), true );
 }
 add_action( 'customize_preview_init', 'niche_blog_customize_preview_js' );
 
+
 /**
- * Customizer control scripts and styles.
+ * Hide the core Colors, Header Image and Background Image sections.
  *
- * @since 1.0.0
+ * The theme has its own color profiles and header options in Niche Blog
+ * Options, so these core sections only add clutter. Values that were saved
+ * earlier keep working on the front end.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer manager.
+ * @return void
  */
-function niche_blog_customizer_control_scripts() {
-
-	wp_enqueue_style( 'niche-blog-customize-controls', get_template_directory_uri() . '/assets/css/customize-controls.css', '', '1.0.0' );
-
-	wp_enqueue_script( 'niche-blog-customize-controls', get_template_directory_uri() . '/assets/js/customize-controls.js', array( 'customize-controls' ), '1.0.0', true );
+function niche_blog_remove_core_sections( $wp_customize ) {
+	foreach ( array( 'colors', 'header_image', 'background_image' ) as $section ) {
+		$wp_customize->remove_section( $section );
+	}
 }
-add_action( 'customize_controls_enqueue_scripts', 'niche_blog_customizer_control_scripts', 0 );
+add_action( 'customize_register', 'niche_blog_remove_core_sections', 999 );

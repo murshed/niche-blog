@@ -10,7 +10,7 @@
 get_header();
 ?>
 
-<div id="content-wrap" class="container">
+<div id="content-wrap" class="<?php echo esc_attr( niche_blog_get_container_class() ); ?>">
 	<div id="primary" class="content-area">
 		<main id="main" class="site-main">
 			<div class="single-post-wrap">
@@ -18,7 +18,7 @@ get_header();
 				while ( have_posts() ) :
 					the_post();
 
-					get_template_part( 'template-parts/content', 'single' );
+					get_template_part( 'niche-blog-templates/content', 'single' );
 
 					the_post_navigation(
 						array(

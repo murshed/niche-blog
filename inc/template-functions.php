@@ -28,7 +28,7 @@ function niche_blog_body_classes( $classes ) {
 	}
 
 	if( is_page() ) {
-		$page_sidebar = get_theme_mod( 'page_sidebar', 'no-sidebar' );
+		$page_sidebar = get_theme_mod( 'page_sidebar', 'right-sidebar' );
 		$classes[] = esc_attr( $page_sidebar );
 	}
 
@@ -43,7 +43,7 @@ function niche_blog_body_classes( $classes ) {
 	}
 
 	if( is_archive() || is_search() || is_404() ) {
-		$archive_sidebar = get_theme_mod( 'archive_sidebar' , 'no-sidebar' );
+		$archive_sidebar = get_theme_mod( 'archive_sidebar', 'right-sidebar' );
 		$classes[] = esc_attr( $archive_sidebar );
 	}
 
@@ -98,3 +98,52 @@ if ( ! function_exists( 'niche_blog_excerpt_length' ) ) :
 endif;
 
 add_filter( 'excerpt_length', 'niche_blog_excerpt_length', 999 );
+
+/**
+ * Mark the first top-level item of the primary menu as current when no item
+ * matches the request, so the menu always shows an active entry.
+ *
+ * @param array    $items Menu items.
+ * @param stdClass $args  Menu arguments.
+ * @return array
+ */
+function niche_blog_default_current_menu_item( $items, $args ) {
+	if ( empty( $args->theme_location ) || 'primary_menu' !== $args->theme_location || ! $items ) {
+		return $items;
+	}
+
+	$flags = array( 'current-menu-item', 'current-menu-ancestor', 'current-menu-parent', 'current_page_item', 'current_page_ancestor', 'current_page_parent' );
+
+	foreach ( $items as $item ) {
+		if ( array_intersect( $flags, (array) $item->classes ) ) {
+			return $items;
+		}
+	}
+
+	foreach ( $items as $item ) {
+		if ( empty( $item->menu_item_parent ) ) {
+			$item->classes[] = 'current-menu-item';
+			$item->classes[] = 'nb-default-current';
+			break;
+		}
+	}
+
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'niche_blog_default_current_menu_item', 10, 2 );
+
+/**
+ * Expose the default current item to assistive technology.
+ *
+ * @param array   $atts Link attributes.
+ * @param WP_Post $item Menu item.
+ * @return array
+ */
+function niche_blog_default_current_aria( $atts, $item ) {
+	if ( in_array( 'nb-default-current', (array) $item->classes, true ) ) {
+		$atts['aria-current'] = 'page';
+	}
+
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'niche_blog_default_current_aria', 10, 2 );

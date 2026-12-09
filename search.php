@@ -10,19 +10,12 @@
 get_header();
 ?>
 
-<div id="content-wrap" class="container">
+<div id="content-wrap" class="<?php echo esc_attr( niche_blog_get_container_class() ); ?>">
 	<section id="primary" class="content-area">
 		<main id="main" class="site-main">
-			<header class="page-header">
-				<h1 class="page-title">
-					<?php
-					/* translators: %s: search query. */
-					printf( esc_html__( 'Search Results for: %s', 'niche-blog' ), '<span>' . get_search_query() . '</span>' );
-					?>
-				</h1>
-			</header><!-- .page-header -->
+			<?php get_template_part( 'niche-blog-templates/page-header' ); ?>
 
-			<div class="blog-archive columns-3 clear">
+			<div class="blog-archive <?php echo esc_attr( niche_blog_get_grid_class() ); ?> clear">
 				<?php if ( have_posts() ) : ?>
 
 					<?php
@@ -35,13 +28,13 @@ get_header();
 						 * If you want to overload this in a child theme then include a file
 						 * called content-search.php and that will be used instead.
 						 */
-						get_template_part( 'template-parts/content', 'search' );
+						get_template_part( 'niche-blog-templates/content', 'search' );
 
 					endwhile;
 
 				else :
 
-					get_template_part( 'template-parts/content', 'none' );
+					get_template_part( 'niche-blog-templates/content', 'none' );
 
 				endif;
 				?>

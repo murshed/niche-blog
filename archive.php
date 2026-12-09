@@ -10,10 +10,12 @@
 get_header();
 ?>
 
-<div id="content-wrap" class="container">
+<div id="content-wrap" class="<?php echo esc_attr( niche_blog_get_container_class() ); ?>">
 	<div id="primary" class="content-area">
 		<main id="main" class="site-main">					
-			<div class="blog-archive columns-3 clear">
+			<?php get_template_part( 'niche-blog-templates/page-header' ); ?>
+
+			<div class="blog-archive <?php echo esc_attr( niche_blog_get_grid_class() ); ?> clear">
 				<?php if ( have_posts() ) : ?>
 					<?php
 					/* Start the Loop */
@@ -25,13 +27,13 @@ get_header();
 						 * If you want to override this in a child theme, then include a file
 						 * called content-___.php (where ___ is the Post Type name) and that will be used instead.
 						 */
-						get_template_part( 'template-parts/content', get_post_type() );
+						get_template_part( 'niche-blog-templates/content', get_post_type() );
 
 					endwhile;
 
 				else :
 
-					get_template_part( 'template-parts/content', 'none' );
+					get_template_part( 'niche-blog-templates/content', 'none' );
 
 				endif;
 				?>

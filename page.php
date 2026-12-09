@@ -15,7 +15,7 @@
 get_header();
 ?>
 
-<div id="content-wrap" class="container">	
+<div id="content-wrap" class="<?php echo esc_attr( niche_blog_get_container_class() ); ?>">	
 	<div id="primary" class="content-area">
 		<main id="main" class="site-main">
 			<div class="single-page-wrapper">
@@ -23,7 +23,7 @@ get_header();
 				while ( have_posts() ) :
 					the_post();
 
-					get_template_part( 'template-parts/content', 'page' );
+					get_template_part( 'niche-blog-templates/content', 'page' );
 
 					// If comments are open or we have at least one comment, load up the comment template.
 					if ( comments_open() || get_comments_number() ) :

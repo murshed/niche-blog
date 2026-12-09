@@ -58,3 +58,73 @@ if ( ! function_exists( 'niche_blog_sanitize_number_range' ) ) {
 
 	}
 }
+
+
+if ( ! function_exists( 'niche_blog_sanitize_color' ) ) {
+	/**
+	 * Sanitize a hex color value.
+	 *
+	 * @param string $color Color value.
+	 * @return string
+	 */
+	function niche_blog_sanitize_color( $color ) {
+		$color = sanitize_hex_color( $color );
+		return $color ? $color : '#1d6ae0';
+	}
+}
+
+if ( ! function_exists( 'niche_blog_sanitize_text' ) ) {
+	/**
+	 * Sanitize a single-line text value.
+	 *
+	 * @param string $input Raw value.
+	 * @return string
+	 */
+	function niche_blog_sanitize_text( $input ) {
+		return sanitize_text_field( $input );
+	}
+}
+
+if ( ! function_exists( 'niche_blog_sanitize_html' ) ) {
+	/**
+	 * Sanitize a value that may contain basic HTML.
+	 *
+	 * @param string $input Raw value.
+	 * @return string
+	 */
+	function niche_blog_sanitize_html( $input ) {
+		return wp_kses_post( $input );
+	}
+}
+
+
+/**
+ * Sanitize the social icon order (comma separated slugs or an array).
+ *
+ * Unknown slugs and duplicates are dropped and anything missing is appended,
+ * so the result always lists every network plus "custom" exactly once.
+ *
+ * @param mixed $input Raw value.
+ * @return array
+ */
+function niche_blog_sanitize_social_order( $input ) {
+	$all = niche_blog_social_all_slugs();
+
+	if ( is_string( $input ) ) {
+		$input = explode( ',', $input );
+	}
+
+	$order = array();
+
+	if ( is_array( $input ) ) {
+		foreach ( $input as $slug ) {
+			$slug = sanitize_key( $slug );
+
+			if ( in_array( $slug, $all, true ) && ! in_array( $slug, $order, true ) ) {
+				$order[] = $slug;
+			}
+		}
+	}
+
+	return array_values( array_merge( $order, array_diff( $all, $order ) ) );
+}

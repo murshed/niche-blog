@@ -1,0 +1,254 @@
+/*!
+ * Niche Blog RTL adjustments.
+ *
+ * WordPress loads this file automatically for right-to-left locales.
+ */
+
+body {
+	direction: rtl;
+	unicode-bidi: embed;
+}
+
+/* Content and sidebar layout. */
+.has-sidebar #primary {
+	float: right;
+	padding-right: 0;
+	padding-left: 30px;
+}
+
+.has-sidebar #secondary {
+	float: right;
+}
+
+.has-sidebar.right-sidebar #primary {
+	float: right;
+	padding-right: 0;
+	padding-left: 20px;
+}
+
+.has-sidebar.right-sidebar #secondary {
+	float: left;
+}
+
+.has-sidebar.left-sidebar #primary {
+	float: left;
+	padding-right: 20px;
+	padding-left: 0;
+}
+
+.has-sidebar.left-sidebar #secondary {
+	float: right;
+}
+
+/* Header bits. */
+.site-identity-description:before,
+.site-identity-description:after {
+	margin-right: 0;
+	margin-left: 15px;
+}
+
+.site-identity-description:after {
+	margin-left: 0;
+	margin-right: 15px;
+}
+
+.niche-blog-navigation-menu .search-form {
+	float: left;
+	right: auto;
+	left: 30px;
+}
+
+.niche-blog-navigation-menu .search-form input[type="search"] {
+	padding: 17px 10px 17px 55px;
+}
+
+.niche-blog-navigation-menu .search-form .search-submit {
+	right: auto;
+	left: 0;
+}
+
+/* Post grid. */
+@media screen and (min-width: 567px) {
+	.columns-2 article,
+	.columns-3 article,
+	.columns-4 article,
+	.columns-5 article {
+		float: right;
+	}
+
+	.columns-2 article:nth-child(2n+1),
+	.columns-3 article:nth-child(2n+1),
+	.columns-4 article:nth-child(2n+1),
+	.columns-5 article:nth-child(2n+1) {
+		clear: right;
+	}
+}
+
+@media screen and (min-width: 767px) {
+	.columns-3 article:nth-child(3n+1),
+	.columns-5 article:nth-child(3n+1) {
+		clear: right;
+	}
+
+	#footer-widgets .widget-column {
+		text-align: right;
+		float: right;
+	}
+
+	#footer-widgets .widget-title:after {
+		left: auto;
+		right: 0;
+	}
+}
+
+@media screen and (min-width: 992px) {
+	.columns-4 article:nth-child(4n+1) {
+		clear: right;
+	}
+}
+
+@media screen and (min-width: 1024px) {
+	.columns-5 article:nth-child(5n+1) {
+		clear: right;
+	}
+}
+
+/* Menus. */
+.niche-blog-navigation-menu ul ul {
+	float: right;
+	right: -999em;
+	left: auto;
+}
+
+.niche-blog-navigation-menu ul ul ul {
+	right: -999em;
+	left: auto;
+}
+
+.niche-blog-navigation-menu ul ul li:hover > ul,
+.niche-blog-navigation-menu ul ul li.focus > ul {
+	right: 100%;
+	left: auto;
+}
+
+.niche-blog-navigation-menu ul li:hover > ul,
+.niche-blog-navigation-menu ul li.focus > ul {
+	left: auto;
+	right: 0;
+}
+
+.niche-blog-navigation-menu ul ul a {
+	padding: 8px 15px 8px 30px;
+}
+
+#masthead .nav-menu ul.sub-menu {
+	text-align: right;
+}
+
+.niche-blog-navigation-menu .nav-menu > li {
+	border-right: none;
+	border-left: 1px solid #eee;
+}
+
+.niche-blog-navigation-menu .nav-menu > li:hover,
+.niche-blog-navigation-menu .nav-menu > li.current-menu-item {
+	border-right-color: transparent;
+	border-left-color: #054e6d;
+}
+
+/* Meta and widgets. */
+.entry-footer span.cat-links,
+.entry-footer span.comments-link,
+.entry-footer span.edit-link {
+	margin-right: 0;
+	margin-left: 10px;
+}
+
+.widget_nav_menu li,
+.widget_pages li,
+.widget_categories li,
+.widget_archive li {
+	text-align: right;
+}
+
+/* Back to top. */
+.to-top {
+	right: auto;
+	left: 1rem;
+}
+
+
+/* Professional layer RTL adjustments. */
+.nb-breadcrumbs li + li::before {
+	margin-right: 0;
+	margin-left: 6px;
+}
+
+.nb-header-actions {
+	right: auto;
+	left: max(20px, calc((100vw - var(--nb-container)) / 2));
+}
+
+.nb-search-panel,
+.nb-progress {
+	left: auto;
+	right: 0;
+}
+
+.nb-progress span {
+	margin-left: 0;
+	margin-right: auto;
+}
+
+.nb-category {
+	text-align: right;
+}
+
+.nb-badge {
+	left: auto;
+	right: 12px;
+}
+
+.nb-reading-time svg {
+	margin-right: 0;
+	margin-left: 5px;
+}
+
+.nb-read-more:hover span:last-child {
+	transform: translateX(-4px);
+}
+
+.nb-share,
+.nb-author-links,
+.nb-about-links {
+	justify-content: flex-end;
+}
+
+.widget-title::after {
+	left: auto;
+	right: 0;
+}
+
+.nb-footer-cta {
+	text-align: right;
+}
+
+/* Header: logo and title start on the right in RTL, header icons sit on the left, so they never overlap. */
+.header-layout-left .site-branding {
+	text-align: right;
+}
+
+.header-layout-right .site-branding {
+	text-align: left;
+}
+
+.header-layout-center .site-branding {
+	text-align: center;
+}
+
+.header-layout-right .site-branding > .container,
+.header-layout-right .site-branding > .container-full,
+.header-layout-right .site-branding > .container-narrow {
+	padding-right: clamp(16px, 4vw, 48px);
+	padding-left: 104px;
+}

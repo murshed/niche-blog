@@ -10,11 +10,11 @@
  */
 function niche_blog_include_svg_icons() {
 	// Define SVG sprite file.
-	$svg_icons = get_template_directory() . '/assets/images/svg-icons.svg';
+	$svg_icons = get_theme_file_path( 'assets/images/svg-icons.svg' );
 
 	// If it exists, include it.
 	if ( file_exists( $svg_icons ) ) {
-		require_once( $svg_icons );
+		require_once $svg_icons;
 	}
 }
 add_action( 'wp_footer', 'niche_blog_include_svg_icons', 9999 );
@@ -177,41 +177,42 @@ add_filter( 'nav_menu_item_title', 'niche_blog_dropdown_icon_to_menu_link', 10, 
 function niche_blog_social_links_icons() {
 	// Supported social links icons.
 	$social_links_icons = array(
-		'behance.net'     => 'behance',
-		'codepen.io'      => 'codepen',
-		'deviantart.com'  => 'deviantart',
-		'digg.com'        => 'digg',
-		'docker.com'      => 'dockerhub',
-		'dribbble.com'    => 'dribbble',
-		'dropbox.com'     => 'dropbox',
-		'facebook.com'    => 'facebook',
-		'flickr.com'      => 'flickr',
-		'foursquare.com'  => 'foursquare',
-		'plus.google.com' => 'google-plus',
-		'github.com'      => 'github',
-		'instagram.com'   => 'instagram',
-		'linkedin.com'    => 'linkedin',
-		'mailto:'         => 'envelope-o',
-		'medium.com'      => 'medium',
-		'pinterest.com'   => 'pinterest-p',
-		'pscp.tv'         => 'periscope',
-		'getpocket.com'   => 'get-pocket',
-		'reddit.com'      => 'reddit-alien',
-		'skype.com'       => 'skype',
-		'skype:'          => 'skype',
-		'slideshare.net'  => 'slideshare',
-		'snapchat.com'    => 'snapchat-ghost',
-		'soundcloud.com'  => 'soundcloud',
-		'spotify.com'     => 'spotify',
-		'stumbleupon.com' => 'stumbleupon',
-		'tumblr.com'      => 'tumblr',
-		'twitch.tv'       => 'twitch',
-		'twitter.com'     => 'twitter',
-		'vimeo.com'       => 'vimeo',
-		'vine.co'         => 'vine',
-		'vk.com'          => 'vk',
-		'wordpress.org'   => 'wordpress',
-		'wordpress.com'   => 'wordpress',
+					'behance.net'     => 'behance',
+					'codepen.io'      => 'codepen',
+					'deviantart.com'  => 'deviantart',
+					'digg.com'        => 'digg',
+					'docker.com'      => 'dockerhub',
+					'dribbble.com'    => 'dribbble',
+					'dropbox.com'     => 'dropbox',
+					'facebook.com'    => 'facebook',
+					'flickr.com'      => 'flickr',
+					'foursquare.com'  => 'foursquare',
+					'plus.google.com' => 'google-plus',
+					'github.com'      => 'github',
+					'instagram.com'   => 'instagram',
+					'linkedin.com'    => 'linkedin',
+					'mailto:'         => 'envelope-o',
+					'medium.com'      => 'medium',
+					'pinterest.com'   => 'pinterest-p',
+					'pscp.tv'         => 'periscope',
+					'getpocket.com'   => 'get-pocket',
+					'reddit.com'      => 'reddit-alien',
+					'skype.com'       => 'skype',
+					'skype:'          => 'skype',
+					'slideshare.net'  => 'slideshare',
+					'snapchat.com'    => 'snapchat-ghost',
+					'soundcloud.com'  => 'soundcloud',
+					'spotify.com'     => 'spotify',
+					'stumbleupon.com' => 'stumbleupon',
+					'tumblr.com'      => 'tumblr',
+					'twitch.tv'       => 'twitch',
+					'twitter.com'     => 'twitter',
+					'x.com'           => 'twitter',
+					'vimeo.com'       => 'vimeo',
+					'vine.co'         => 'vine',
+					'vk.com'          => 'vk',
+		strtolower( 'WP org' ) => 'wporg',
+		strtolower( 'WP com' ) => 'wpcom',
 		'yelp.com'        => 'yelp',
 		'youtube.com'     => 'youtube',
 	);
@@ -224,4 +225,82 @@ function niche_blog_social_links_icons() {
 	 * @param array $social_links_icons Array of social links icons.
 	 */
 	return apply_filters( 'niche_blog_social_links_icons', $social_links_icons );
+}
+
+
+/**
+ * Social networks with a profile URL field in the Customizer (slug => label).
+ *
+ * The free theme includes Facebook, X and YouTube. Niche Blog PRO adds
+ * Instagram, GitHub, LinkedIn and TikTok through the niche_blog_social_networks filter.
+ *
+ * @return array
+ */
+function niche_blog_social_networks() {
+	$networks = array(
+		'facebook' => __( 'Facebook', 'niche-blog' ),
+		'twitter'  => __( 'X', 'niche-blog' ),
+		'youtube'  => __( 'YouTube', 'niche-blog' ),
+	);
+
+	/**
+	 * Filter the social networks that have a link field and are shown in the header.
+	 *
+	 * @param array $networks Slug => label.
+	 */
+	return apply_filters( 'niche_blog_social_networks', $networks );
+}
+
+/**
+ * Every slug the order setting can hold (free and PRO networks plus the custom group).
+ *
+ * @return array
+ */
+function niche_blog_social_all_slugs() {
+	return array( 'facebook', 'twitter', 'instagram', 'github', 'linkedin', 'youtube', 'tiktok', 'custom' );
+}
+
+/**
+ * Return the saved social icon order as a list of slugs.
+ *
+ * Every network and the "custom" group are always present, so a new or missing
+ * item is simply added at the end.
+ *
+ * @return array
+ */
+function niche_blog_get_social_order() {
+	return niche_blog_sanitize_social_order( get_theme_mod( 'social_order', '' ) );
+}
+
+/**
+ * Output the header social icons in the saved order.
+ *
+ * @return void
+ */
+function niche_blog_output_social_icons() {
+	$networks = niche_blog_social_networks();
+
+	foreach ( niche_blog_get_social_order() as $slug ) {
+		if ( 'custom' === $slug ) {
+			/**
+			 * Prints the custom social icons added by Niche Blog PRO.
+			 */
+			do_action( 'niche_blog_custom_social_icons' );
+			continue;
+		}
+
+		if ( ! isset( $networks[ $slug ] ) ) {
+			continue;
+		}
+
+		$url = get_theme_mod( 'social_' . $slug );
+
+		if ( ! $url ) {
+			continue;
+		}
+
+		echo '<li><a href="' . esc_url( $url ) . '" class="' . esc_attr( $slug ) . '" aria-label="' . esc_attr( $networks[ $slug ] ) . '">';
+		echo niche_blog_get_svg( array( 'icon' => $slug ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '</a></li>';
+	}
 }
