@@ -6,7 +6,7 @@ Requires PHP: 7.4
 Tested up to: 6.9
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 
 == Description ==
 
@@ -156,6 +156,19 @@ License: MIT
 Source: https://github.com/WPTT/webfont-loader
 
 == Changelog ==
+
+= 1.6.1 =
+* New: Page Layout & Sidebars now holds Maximum Content Width, a container style for the blog, single posts, archives and pages (PRO), and the sidebar positions, grouped under clear headings.
+* Improved: Customizer options re-ordered and grouped with headings in Colors & Design, Header, Blog & Archives, Single Posts and Performance.
+* Changed: without the PRO plugin, the theme shows no PRO notes, upgrade cards, locked options or PRO tab in the Customizer or the dashboard. PRO options appear only after the plugin is activated.
+* New: PRO options carry a small PRO badge in the Customizer.
+* New: Customizer info buttons. A small "i" next to each visual option opens a popup explaining what the option does and why to use it, with a preview picture.
+* Improved: Customizer group headings are now compact, with no extra white space above or below.
+* Fixed: the Customizer no longer hangs with Niche Blog PRO active. The custom color options now use the WordPress color control, which loads the color picker script they need.
+* Fixed: the main content area was stretching across the whole screen on wide displays. It now respects the content width again (1200 px by default).
+* Fixed: Maximum Content Width and Page Container Width now change the width of the main content, not only the header and footer.
+* Changed: Maximum Content Width is now a PRO option. The free theme keeps the default 1200 px width.
+* Fixed: tag links in the single post footer now have even spacing between them and wrap neatly on small screens.
 
 = 1.6.0 =
 Images

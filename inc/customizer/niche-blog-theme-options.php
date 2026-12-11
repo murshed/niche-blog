@@ -10,7 +10,7 @@ $wp_customize->add_panel(
 	'theme_option_panel',
 	array(
 		'title'       => __( 'Niche Blog Options', 'niche-blog' ),
-		'description' => __( 'Design, layout and reading experience controls for your blog.', 'niche-blog' ) . niche_blog_customizer_pro_card(),
+		'description' => __( 'Design, layout and reading experience controls for your blog.', 'niche-blog' ),
 		'priority'    => 10,
 		'capability'  => 'edit_theme_options',
 	)
@@ -140,22 +140,6 @@ foreach ( $niche_blog_social_options as $niche_blog_social_id => $niche_blog_soc
 			'input_attrs' => array(
 				'placeholder' => 'https://example.com',
 			),
-		)
-	);
-}
-
-/* More social links and custom icons are PRO features: show a note until the PRO plugin is active. */
-if ( ! defined( 'NICHE_BLOG_PRO_VERSION' ) ) {
-	$wp_customize->add_control(
-		new Niche_Blog_Pro_Note_Control(
-			$wp_customize,
-			'custom_social_icons_pro_note',
-			array(
-				'label'       => __( 'More Social Links', 'niche-blog' ),
-				'description' => __( 'Add Instagram, GitHub, LinkedIn and TikTok links, plus unlimited custom icons (Pinterest, Spotify, Twitch or your own link) chosen from a visual list.', 'niche-blog' ),
-				'section'     => 'social',
-				'settings'    => array(),
-			)
 		)
 	);
 }
@@ -440,7 +424,8 @@ $wp_customize->add_setting(
 $wp_customize->add_control(
 	'page_container_width',
 	array(
-		'label'    => __( 'Page Container Width', 'niche-blog' ),
+		'label'       => __( 'Page Container Width', 'niche-blog' ),
+		'description' => __( 'Applies to every page unless you choose a different style below.', 'niche-blog' ),
 		'section'  => 'section_page_layout',
 		'settings' => 'page_container_width',
 		'type'     => 'select',
@@ -451,6 +436,41 @@ $wp_customize->add_control(
 		),
 	)
 );
+
+/* Container style for each type of page (PRO). "Same as all pages" follows Page Container Width. */
+$niche_blog_container_pages = array(
+	'container_width_blog'    => __( 'Blog and homepage', 'niche-blog' ),
+	'container_width_single'  => __( 'Single posts', 'niche-blog' ),
+	'container_width_archive' => __( 'Archives and search results', 'niche-blog' ),
+	'container_width_page'    => __( 'Pages', 'niche-blog' ),
+);
+
+foreach ( $niche_blog_container_pages as $niche_blog_container_id => $niche_blog_container_label ) {
+	$wp_customize->add_setting(
+		$niche_blog_container_id,
+		array(
+			'default'           => 'inherit',
+			'sanitize_callback' => 'niche_blog_sanitize_select',
+			'transport'         => 'refresh',
+		)
+	);
+
+	$wp_customize->add_control(
+		$niche_blog_container_id,
+		array(
+			'label'    => $niche_blog_container_label,
+			'section'  => 'section_page_layout',
+			'settings' => $niche_blog_container_id,
+			'type'     => 'select',
+			'choices'  => array(
+				'inherit' => __( 'Same as all pages', 'niche-blog' ),
+				'default' => __( 'Default', 'niche-blog' ),
+				'full'    => __( 'Full Width (100% Screen)', 'niche-blog' ),
+				'narrow'  => __( 'Narrow Container', 'niche-blog' ),
+			),
+		)
+	);
+}
 
 /* -------------------------------------------------------------------------
  * Performance (safe, opt-in only)
@@ -582,13 +602,16 @@ foreach ( $niche_blog_color_controls as $niche_blog_color_id => $niche_blog_colo
 			'transport'         => 'refresh',
 		)
 	);
+	// A real color control loads the WordPress color picker script it needs.
 	$wp_customize->add_control(
-		$niche_blog_color_id,
-		array(
-			'label'    => $niche_blog_color_label,
-			'section'  => 'section_color_profiles',
-			'settings' => $niche_blog_color_id,
-			'type'     => 'color',
+		new WP_Customize_Color_Control(
+			$wp_customize,
+			$niche_blog_color_id,
+			array(
+				'label'    => $niche_blog_color_label,
+				'section'  => 'section_color_profiles',
+				'settings' => $niche_blog_color_id,
+			)
 		)
 	);
 }
@@ -870,7 +893,7 @@ $wp_customize->add_control(
 	'design_container_width',
 	array(
 		'label'       => __( 'Maximum Content Width', 'niche-blog' ),
-		'description' => __( 'Pixels. Between 960 and 1600.', 'niche-blog' ),
+		'description' => __( 'In pixels, between 960 and 1600. Used by the Default container.', 'niche-blog' ),
 		'section'     => 'section_design_system',
 		'settings'    => 'design_container_width',
 		'type'        => 'range',

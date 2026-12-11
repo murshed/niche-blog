@@ -150,10 +150,20 @@ if ( ! function_exists( 'niche_blog_get_container_class' ) ) :
 	/**
 	 * Retrieve the container class based on customizer settings.
 	 *
+	 * @param string $context Optional page type: blog, single, archive or page.
+	 *                        Header and footer pass nothing and follow Page Container Width.
 	 * @return string Container class (container, container-full, or container-narrow).
 	 */
-	function niche_blog_get_container_class() {
+	function niche_blog_get_container_class( $context = '' ) {
 		$layout = get_theme_mod( 'page_container_width', 'default' );
+
+		if ( in_array( $context, array( 'blog', 'single', 'archive', 'page' ), true ) ) {
+			$own = get_theme_mod( 'container_width_' . $context, 'inherit' );
+
+			if ( in_array( $own, array( 'default', 'full', 'narrow' ), true ) ) {
+				$layout = $own;
+			}
+		}
 
 		switch ( $layout ) {
 			case 'full':

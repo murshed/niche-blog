@@ -15,7 +15,7 @@
 get_header();
 ?>
 
-<div id="content-wrap" class="<?php echo esc_attr( niche_blog_get_container_class() ); ?>">	
+<div id="content-wrap" class="<?php echo esc_attr( niche_blog_get_container_class( 'page' ) ); ?>">	
 	<div id="primary" class="content-area">
 		<main id="main" class="site-main">
 			<div class="single-page-wrapper">

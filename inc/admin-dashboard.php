@@ -33,22 +33,6 @@ function niche_blog_pro_plugin_active() {
 }
 
 /**
- * Return the PRO feature definitions.
- *
- * Uses the Niche Blog PRO plugin registry when available, otherwise falls
- * back to a built-in list so the free dashboard still works.
- *
- * @return array<string, array<string, mixed>>
- */
-function niche_blog_pro_feature_definitions() {
-	if ( class_exists( '\Niche_Blog_Pro\Features' ) ) {
-		return \Niche_Blog_Pro\Features::definitions();
-	}
-
-	return require get_theme_file_path( 'inc/pro-feature-list.php' );
-}
-
-/**
  * Register the "Niche Blog" menu under Dashboard.
  *
  * Only shown in the free version; the PRO plugin registers the same menu

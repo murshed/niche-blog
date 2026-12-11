@@ -3451,8 +3451,22 @@ body.nb-search-open { overflow: hidden; }
 /* No sideways scrolling or overflow on any screen size */
 html,body{max-width:100%;overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
-.site,.site-content,#content,#content-wrap,.content-area,.site-main,.site-header,.site-footer{max-width:100%}
+.site,.site-content,#content{max-width:100%}
 .site-content img,.site-content video,.site-content iframe,.site-content embed,.site-content object,.site-content table{max-width:100%}
 .entry-content,.entry-title,.entry-header,.widget{overflow-wrap:anywhere;word-wrap:break-word}
 .entry-content pre{max-width:100%;overflow-x:auto}
 .entry-content table{display:block;overflow-x:auto}
+
+/* Tag pills: even spacing between links, wrapping neatly on small screens. */
+.entry-footer .tags-links,
+.single .entry-footer span.tags-links {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	width: auto;
+	margin: 0;
+}
+
+.entry-footer .tags-links a,
+.single .entry-footer .tags-links a { margin: 0; }

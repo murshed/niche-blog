@@ -96,7 +96,7 @@ $niche_blog_perf_groups = array(
 		'dashicons-performance',
 		__( 'Loading speed', 'niche-blog' ),
 		__( 'Switches that help pages appear sooner.', 'niche-blog' ),
-		array( 'perf_defer_scripts', 'perf_lcp_priority', 'perf_css_preload', 'perf_local_fonts', 'perf_bfcache' ),
+		array( 'perf_instant_navigation', 'perf_defer_scripts', 'perf_lcp_priority', 'perf_css_preload', 'perf_local_fonts', 'perf_bfcache' ),
 	),
 	'perf_heading_weight'  => array(
 		'dashicons-dismiss',

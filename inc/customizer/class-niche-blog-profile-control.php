@@ -74,13 +74,6 @@ if ( ! class_exists( 'Niche_Blog_Color_Profile_Control' ) ) :
 			}
 
 			echo '</div>';
-
-			if ( ! defined( 'NICHE_BLOG_PRO_VERSION' ) ) {
-				echo '<div class="nb-pro-note nb-pro-note-inline"><span class="nb-pro-note-lock dashicons dashicons-lock" aria-hidden="true"></span>';
-				echo '<span class="customize-control-title">' . esc_html__( '10 more color profiles', 'niche-blog' ) . ' <span class="nb-pro-note-badge">PRO</span></span>';
-				echo '<span class="description customize-control-description">' . esc_html__( 'Sunset Coral, Fresh Mint, Slate Gray, Coffee Brown, Berry Magenta, Sky Cyan, Graphite Mono, Lime Zest, Gold Luxe and Midnight Indigo, each with a light and dark skin.', 'niche-blog' ) . '</span>';
-				echo '<a class="button button-primary nb-pro-note-link" href="' . esc_url( 'https://fahimm.com/niche-blog/' ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get Niche Blog PRO', 'niche-blog' ) . '</a></div>';
-			}
 		}
 	}
 

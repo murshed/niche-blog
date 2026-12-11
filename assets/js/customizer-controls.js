@@ -286,3 +286,246 @@
 		} );
 	} );
 } )( jQuery );
+
+
+/**
+ * Mark every Niche Blog PRO option with a small PRO badge.
+ */
+( function( $ ) {
+	'use strict';
+
+	var info = window.nicheBlogPro;
+
+	if ( ! info || ! info.active || ! window.wp || ! wp.customize ) {
+		return;
+	}
+
+	var ids = {};
+
+	( info.ids || [] ).forEach( function( id ) {
+		ids[ id ] = true;
+	} );
+
+	function isPro( id ) {
+		var i;
+
+		if ( ids[ id ] ) {
+			return true;
+		}
+
+		for ( i = 0; i < ( info.prefixes || [] ).length; i++ ) {
+			if ( 0 === id.indexOf( info.prefixes[ i ] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	function badge() {
+		return $( '<span class="nb-pro-badge" title="' + ( info.title || '' ) + '">' + ( info.label || 'PRO' ) + '</span>' );
+	}
+
+	function mark( $container, selector ) {
+		var $target = $container.find( selector ).first();
+
+		if ( $target.length && ! $target.find( '.nb-pro-badge' ).length ) {
+			$target.append( badge() );
+		}
+	}
+
+	wp.customize.bind( 'ready', function() {
+		wp.customize.control.each( function( control ) {
+			if ( ! isPro( control.id ) ) {
+				return;
+			}
+
+			control.deferred.embedded.done( function() {
+				mark( control.container, '.customize-control-title, .nb-pro-option-label, .nb-heading-title' );
+			} );
+		} );
+
+		( info.sections || [] ).forEach( function( id ) {
+			wp.customize.section( id, function( section ) {
+				section.deferred.embedded.done( function() {
+					mark( section.headContainer, '.accordion-section-title' );
+					mark( section.contentContainer, '.customize-section-title h3' );
+				} );
+			} );
+		} );
+	} );
+}( jQuery ) );
+
+
+/**
+ * Info popup: an "i" button on visual options opens a large card that shows a
+ * screenshot (when one exists) and explains what the option does and why.
+ */
+( function( $ ) {
+	'use strict';
+
+	var help = window.nicheBlogHelp;
+
+	if ( ! help || ! help.items || ! window.wp || ! wp.customize ) {
+		return;
+	}
+
+	var i18n = help.i18n || {};
+	var $modal = null;
+	var lastFocus = null;
+
+	function esc( text ) {
+		return $( '<div>' ).text( text || '' ).html();
+	}
+
+	function close() {
+		if ( $modal ) {
+			$modal.remove();
+			$modal = null;
+			$( document ).off( 'keydown.nbHelp' );
+
+			if ( lastFocus ) {
+				$( lastFocus ).trigger( 'focus' );
+			}
+		}
+	}
+
+	function open( id, title ) {
+		var item = help.items[ id ];
+		var image = '';
+
+		if ( ! item ) {
+			return;
+		}
+
+		close();
+		lastFocus = document.activeElement;
+
+		if ( item.image ) {
+			image = '<button type="button" class="nb-help-shot" aria-label="' + esc( i18n.zoom ) + '"><img src="' + esc( item.image ) + '" alt=""></button>';
+		}
+
+		$modal = $(
+			'<div class="nb-help-overlay" role="dialog" aria-modal="true" aria-label="' + esc( title ) + '">' +
+				'<div class="nb-help-card">' +
+					'<button type="button" class="nb-help-close" aria-label="' + esc( i18n.close ) + '">&times;</button>' +
+					image +
+					'<div class="nb-help-body">' +
+						'<h3>' + esc( title ) + '</h3>' +
+						'<h4>' + esc( i18n.what ) + '</h4><p>' + esc( item.what ) + '</p>' +
+						'<h4>' + esc( i18n.why ) + '</h4><p>' + esc( item.why ) + '</p>' +
+					'</div>' +
+				'</div>' +
+			'</div>'
+		);
+
+		$modal.on( 'click', function( event ) {
+			if ( event.target === this || $( event.target ).closest( '.nb-help-close' ).length ) {
+				close();
+			}
+		} );
+
+		$modal.on( 'click', '.nb-help-shot', function() {
+			$( this ).toggleClass( 'is-zoomed' );
+			$modal.find( '.nb-help-card' ).toggleClass( 'is-wide' );
+		} );
+
+		$( document ).on( 'keydown.nbHelp', function( event ) {
+			if ( 27 === event.which ) {
+				close();
+			}
+		} );
+
+		$( 'body' ).append( $modal );
+		$modal.find( '.nb-help-close' ).trigger( 'focus' );
+	}
+
+	wp.customize.bind( 'ready', function() {
+		$.each( help.items, function( id ) {
+			wp.customize.control( id, function( control ) {
+				control.deferred.embedded.done( function() {
+					var $title = control.container.find( '.customize-control-title, .nb-pro-option-label' ).first();
+					var title = $.trim( $title.clone().children().remove().end().text() ) || id;
+					var $button = $( '<button type="button" class="nb-help-btn" aria-label="' + esc( i18n.open + ': ' + title ) + '" title="' + esc( i18n.open ) + '">i</button>' );
+
+					$button.on( 'click', function( event ) {
+						event.preventDefault();
+						event.stopPropagation();
+						open( id, title );
+					} );
+
+					if ( $title.length ) {
+						$title.addClass( 'has-help' );
+						$title.find( '.nb-pro-badge' ).first().before( $button );
+
+						if ( ! $button.parent().length ) {
+							$title.append( $button );
+						}
+					} else {
+						control.container.addClass( 'has-help-float' ).append( $button );
+					}
+				} );
+			} );
+		} );
+	} );
+}( jQuery ) );
+
+/**
+ * Hang the options of each group heading on a rail, so the heading reads as the
+ * main item and the controls after it as its children.
+ */
+( function( $ ) {
+	'use strict';
+
+	if ( ! window.wp || ! wp.customize ) {
+		return;
+	}
+
+	function group( $container ) {
+		var $items = $container.children( 'li.customize-control' );
+		var $prev = $();
+		var inGroup = false;
+
+		$items.removeClass( 'nb-in-group nb-group-first nb-group-last' );
+
+		$items.each( function() {
+			var $li = $( this );
+
+			if ( $li.hasClass( 'customize-control-nb_heading' ) ) {
+				if ( $prev.length ) {
+					$prev.addClass( 'nb-group-last' );
+				}
+
+				inGroup = true;
+				$prev = $();
+				return;
+			}
+
+			if ( inGroup ) {
+				$li.addClass( 'nb-in-group' );
+
+				if ( ! $prev.length ) {
+					$li.addClass( 'nb-group-first' );
+				}
+
+				$prev = $li;
+			}
+		} );
+
+		if ( $prev.length ) {
+			$prev.addClass( 'nb-group-last' );
+		}
+	}
+
+	wp.customize.bind( 'ready', function() {
+		wp.customize.section.each( function( section ) {
+			section.expanded.bind( function( isOpen ) {
+				if ( isOpen ) {
+					window.setTimeout( function() {
+						group( section.contentContainer );
+					}, 60 );
+				}
+			} );
+		} );
+	} );
+}( jQuery ) );

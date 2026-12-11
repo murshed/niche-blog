@@ -30,9 +30,6 @@ function niche_blog_customize_register( $wp_customize ) {
 	// Load the reset settings control.
 	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-reset-control.php' );
 
-	// Load the PRO note control (shown in place of PRO-only options).
-	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-pro-note-control.php' );
-
 	// Load the social icon order control.
 	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-social-order-control.php' );
 
@@ -159,6 +156,44 @@ function niche_blog_customize_controls_js() {
 			'light' => $profile['light'],
 		);
 	}
+
+	// Info popups: what each visual option does, and why you would use it.
+	require_once get_theme_file_path( 'inc/option-help.php' );
+
+	wp_localize_script(
+		'niche-blog-customizer-controls',
+		'nicheBlogHelp',
+		array(
+			'items' => niche_blog_get_option_help_data(),
+			'i18n'  => array(
+				'open'  => __( 'About this option', 'niche-blog' ),
+				'close' => __( 'Close', 'niche-blog' ),
+				'what'  => __( 'What it does', 'niche-blog' ),
+				'why'   => __( 'Why use it', 'niche-blog' ),
+				'zoom'  => __( 'Click the image to enlarge', 'niche-blog' ),
+			),
+		)
+	);
+
+	// Controls that belong to PRO get a small PRO badge, so it is clear which options are PRO.
+	$niche_blog_pro_ids = niche_blog_pro_custom_color_ids();
+
+	foreach ( niche_blog_pro_lock_groups() as $niche_blog_pro_group ) {
+		$niche_blog_pro_ids = array_merge( $niche_blog_pro_ids, array_keys( $niche_blog_pro_group['settings'] ) );
+	}
+
+	wp_localize_script(
+		'niche-blog-customizer-controls',
+		'nicheBlogPro',
+		array(
+			'active'   => defined( 'NICHE_BLOG_PRO_VERSION' ),
+			'ids'      => array_values( array_unique( $niche_blog_pro_ids ) ),
+			'prefixes' => array( 'niche_blog_pro_', 'nbp_heading_' ),
+			'sections' => array( 'nb_section_layout' ),
+			'label'    => __( 'PRO', 'niche-blog' ),
+			'title'    => __( 'This option is part of Niche Blog PRO', 'niche-blog' ),
+		)
+	);
 
 	global $niche_blog_reset_defaults;
 	$niche_blog_reset_settings = is_array( $niche_blog_reset_defaults ) ? $niche_blog_reset_defaults : array();

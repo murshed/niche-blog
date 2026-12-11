@@ -378,21 +378,6 @@ if ( defined( 'NICHE_BLOG_PRO_VERSION' ) ) {
 			'priority'    => 70,
 		)
 	);
-} else {
-	// Sticky Header and Shrink on scroll are PRO options: show a locked note in the free theme.
-	$wp_customize->add_control(
-		new Niche_Blog_Pro_Note_Control(
-			$wp_customize,
-			'sticky_header_pro_note',
-			array(
-				'label'       => __( 'Sticky Header, Shrink on Scroll and Header Size', 'niche-blog' ),
-				'description' => __( 'Keep the header visible while readers scroll, shrink it to a slim bar once they do, and choose a Compact or Slim header size.', 'niche-blog' ),
-				'section'     => 'section_header_settings',
-				'settings'    => array(),
-				'priority'    => 65,
-			)
-		)
-	);
 }
 
 /* -------------------------------------------------------------------------

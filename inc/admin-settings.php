@@ -263,14 +263,14 @@ function niche_blog_dashboard_toggle( $key, $toggle ) {
 }
 
 /**
- * Current dashboard tab: dashboard, pro or about.
+ * Current dashboard tab: dashboard or about.
  *
  * @return string
  */
 function niche_blog_dashboard_tab() {
 	$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-	return in_array( $tab, array( 'pro', 'about' ), true ) ? $tab : 'dashboard';
+	return 'about' === $tab ? 'about' : 'dashboard';
 }
 
 /**
@@ -300,136 +300,6 @@ function niche_blog_dashboard_maybe_set_layout() {
 }
 
 /**
- * Render the "get PRO" promotion card.
- *
- * Shown only inside the theme's own dashboard page (never as a site-wide admin notice).
- *
- * @param string $url        Purchase URL.
- * @param int    $count      Number of PRO features.
- * @param bool   $show_link  Whether to show the "See all PRO features" link.
- * @return void
- */
-function niche_blog_dashboard_pro_promo( $url, $count, $show_link = true ) {
-	$benefits = array(
-		array( 'dashicons-search', __( 'Get found', 'niche-blog' ), __( 'Breadcrumbs, plus llms.txt and Markdown so AI assistants can read your posts.', 'niche-blog' ) ),
-		array( 'dashicons-performance', __( 'Load faster', 'niche-blog' ), __( 'Every upload is converted to WebP or AVIF automatically.', 'niche-blog' ) ),
-		array( 'dashicons-book-alt', __( 'Keep readers longer', 'niche-blog' ), __( 'Table of contents and a reading progress bar on every post.', 'niche-blog' ) ),
-		array( 'dashicons-editor-code', __( 'Help your readers', 'niche-blog' ), __( 'One-click copy button on every code snippet.', 'niche-blog' ) ),
-		array( 'dashicons-art', __( 'Look more polished', 'niche-blog' ), __( 'Card hover lift, image zoom, author box and related posts styling.', 'niche-blog' ) ),
-		array( 'dashicons-heart', __( 'Support the theme', 'niche-blog' ), __( 'Your purchase pays for updates and support from an independent developer.', 'niche-blog' ) ),
-	);
-	?>
-	<section class="nb-admin-promo" aria-labelledby="nb-admin-promo-title">
-		<div class="nb-admin-promo-main">
-			<span class="nb-admin-promo-badge"><span aria-hidden="true">&#9749;</span> <?php esc_html_e( 'Costs less than a cup of coffee', 'niche-blog' ); ?></span>
-			<h2 id="nb-admin-promo-title"><?php esc_html_e( 'Upgrade to Niche Blog PRO for a coffee-sized price', 'niche-blog' ); ?></h2>
-			<p><?php echo esc_html( sprintf( /* translators: %d: number of PRO features. */ _n( 'Unlock %d extra feature that serious bloggers usually pay much more for. One small purchase, and your blog reads better, loads faster and is easier for search engines and AI to find. Running a shop? The theme is WooCommerce ready, and PRO adds a slide-out cart, quick view, sticky add to cart and more.', 'Unlock %d extra features that serious bloggers usually pay much more for. One small purchase, and your blog reads better, loads faster and is easier for search engines and AI to find. Running a shop? The theme is WooCommerce ready, and PRO adds a slide-out cart, quick view, sticky add to cart and more.', $count, 'niche-blog' ), $count ) ); ?></p>
-			<div class="nb-admin-promo-actions">
-				<a class="nb-admin-promo-button" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener">
-					<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-					<?php esc_html_e( 'Get PRO now', 'niche-blog' ); ?>
-				</a>
-				<?php if ( $show_link ) : ?>
-					<a class="nb-admin-promo-link" href="<?php echo esc_url( admin_url( 'admin.php?page=niche-blog&tab=pro' ) ); ?>"><?php esc_html_e( 'See all PRO features', 'niche-blog' ); ?> &rarr;</a>
-				<?php endif; ?>
-			</div>
-		</div>
-		<ul class="nb-admin-promo-list">
-			<?php foreach ( $benefits as $benefit ) : ?>
-				<li>
-					<span class="dashicons <?php echo esc_attr( $benefit[0] ); ?>" aria-hidden="true"></span>
-					<span><strong><?php echo esc_html( $benefit[1] ); ?></strong> <?php echo esc_html( $benefit[2] ); ?></span>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-	</section>
-	<?php
-}
-
-/**
- * Render a locked PRO feature grid.
- *
- * @param array<string, array<string, mixed>> $features Definitions.
- * @param string                              $url      Buy URL.
- * @return void
- */
-function niche_blog_dashboard_pro_tab( $features, $url ) {
-	$pro_active = niche_blog_pro_plugin_active();
-	$installed  = file_exists( WP_PLUGIN_DIR . '/niche-blog-pro/niche-blog-pro.php' );
-	?>
-	<?php if ( $installed ) : ?>
-	<section class="nb-admin-pro-hero">
-		<div>
-			<span class="nb-admin-badge"><?php esc_html_e( 'Niche Blog PRO', 'niche-blog' ); ?></span>
-			<h2><?php esc_html_e( 'Your PRO plugin is installed. Activate it to unlock everything below.', 'niche-blog' ); ?></h2>
-		</div>
-		<div class="nb-admin-pro-hero-actions">
-			<a class="nb-admin-button nb-admin-button-primary" href="<?php echo esc_url( wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( 'niche-blog-pro/niche-blog-pro.php' ) ), 'activate-plugin_niche-blog-pro/niche-blog-pro.php' ) ); ?>"><?php esc_html_e( 'Activate PRO', 'niche-blog' ); ?></a>
-		</div>
-	</section>
-	<?php else : ?>
-		<?php niche_blog_dashboard_pro_promo( $url, count( $features ), false ); ?>
-	<?php endif; ?>
-
-	<section class="nb-admin-support" aria-labelledby="nb-admin-support-title">
-		<span class="nb-admin-support-icon dashicons dashicons-heart" aria-hidden="true"></span>
-		<div>
-			<h3 id="nb-admin-support-title"><?php esc_html_e( 'PRO is a way to support the developer', 'niche-blog' ); ?></h3>
-			<p><?php esc_html_e( 'The Niche Blog theme stays free. The PRO version is there to help the developer, a bit like a small donation, and you get extra features in return. Your support pays for regular updates, bug fixes and new features, so the theme keeps being developed and your live site stays fast, secure and up to date.', 'niche-blog' ); ?></p>
-		</div>
-	</section>
-
-	<?php
-	$group_labels = array(
-		'cards'      => __( 'Cards & Layout', 'niche-blog' ),
-		'images'     => __( 'Images', 'niche-blog' ),
-		'reading'    => __( 'Reading & Posts', 'niche-blog' ),
-		'interface'  => __( 'Interface & Header', 'niche-blog' ),
-		'engagement' => __( 'Engagement & Growth', 'niche-blog' ),
-		'speed'      => __( 'Speed & Caching', 'niche-blog' ),
-		'a11y'       => __( 'Accessibility', 'niche-blog' ),
-		'shop'       => __( 'WooCommerce Shop', 'niche-blog' ),
-	);
-	$by_group     = array();
-	foreach ( $features as $slug => $feature ) {
-		$by_group[ isset( $feature['group'] ) ? $feature['group'] : 'reading' ][ $slug ] = $feature;
-	}
-	// Show the groups in the order they are listed above.
-	$by_group = array_merge( array_intersect_key( array_flip( array_keys( $group_labels ) ), $by_group ), $by_group );
-	foreach ( $by_group as $group_key => $group_items ) {
-		if ( ! is_array( $group_items ) ) {
-			unset( $by_group[ $group_key ] );
-		}
-	}
-	$sprite = get_theme_file_uri( 'assets/images/pro-feature-previews.svg' );
-	foreach ( $by_group as $group_id => $items ) :
-		?>
-		<section class="nb-admin-pro-group">
-			<h3 class="nb-admin-pro-group-title"><?php echo esc_html( isset( $group_labels[ $group_id ] ) ? $group_labels[ $group_id ] : ucfirst( $group_id ) ); ?> <span><?php echo esc_html( (string) count( $items ) ); ?></span></h3>
-			<div class="nb-admin-feature-grid">
-				<?php foreach ( $items as $slug => $feature ) : ?>
-					<div class="nb-admin-feature">
-						<span class="nb-admin-thumb" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="<?php echo esc_url( $sprite . '#' . $slug ); ?>"></use></svg><span class="nb-admin-thumb-lock dashicons dashicons-lock"></span></span>
-						<div class="nb-admin-feature-body">
-							<h3><?php echo esc_html( (string) $feature['label'] ); ?></h3>
-							<p><?php echo esc_html( (string) $feature['description'] ); ?></p>
-						</div>
-					</div>
-				<?php endforeach; ?>
-			</div>
-		</section>
-	<?php endforeach; ?>
-	<?php if ( ! $installed ) : ?>
-		<section class="nb-admin-promo-bar">
-			<p><strong><?php esc_html_e( 'Ready to unlock all of this?', 'niche-blog' ); ?></strong> <?php esc_html_e( 'It costs less than a cup of coffee.', 'niche-blog' ); ?></p>
-			<a class="nb-admin-promo-button" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span> <?php esc_html_e( 'Get PRO now', 'niche-blog' ); ?></a>
-		</section>
-	<?php endif; ?>
-	<?php
-	unset( $pro_active );
-}
-
-/**
  * Render the dashboard.
  *
  * @return void
@@ -444,16 +314,11 @@ function niche_blog_render_admin_dashboard() {
 	$theme      = wp_get_theme();
 	$tab        = niche_blog_dashboard_tab();
 	$wide       = niche_blog_dashboard_is_wide();
-	$buy_url    = 'https://fahimm.com/niche-blog/';
 	$settings   = niche_blog_dashboard_settings();
 	$checks     = niche_blog_dashboard_checks();
 	$good       = count( wp_list_filter( $checks, array( 'status' => 'good' ) ) );
 	$total      = count( $checks );
 	$score      = $total ? (int) round( $good / $total * 100 ) : 0;
-	$features   = niche_blog_pro_feature_definitions();
-	$pro_active = niche_blog_pro_plugin_active();
-	$pro_url    = 'niche-blog-pro/niche-blog-pro.php';
-	$pro_installed = file_exists( WP_PLUGIN_DIR . '/' . $pro_url );
 	$on         = 0;
 	$all        = 0;
 
@@ -485,18 +350,6 @@ function niche_blog_render_admin_dashboard() {
 					<span class="dashicons <?php echo $wide ? 'dashicons-editor-contract' : 'dashicons-editor-expand'; ?>" aria-hidden="true"></span>
 					<?php echo $wide ? esc_html__( 'Centered', 'niche-blog' ) : esc_html__( 'Full width', 'niche-blog' ); ?>
 				</a>
-				<?php if ( ! $pro_active && ! $pro_installed ) : ?>
-					<a class="nb-admin-button nb-admin-button-pro" href="<?php echo esc_url( $buy_url ); ?>" target="_blank" rel="noopener">
-						<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-						<?php esc_html_e( 'Buy PRO', 'niche-blog' ); ?>
-						<span class="nb-admin-button-sub"><?php esc_html_e( 'coffee price', 'niche-blog' ); ?></span>
-					</a>
-				<?php elseif ( ! $pro_active ) : ?>
-					<a class="nb-admin-button nb-admin-button-pro" href="<?php echo esc_url( wp_nonce_url( admin_url( 'plugins.php?action=activate&plugin=' . rawurlencode( 'niche-blog-pro/niche-blog-pro.php' ) ), 'activate-plugin_niche-blog-pro/niche-blog-pro.php' ) ); ?>">
-						<span class="dashicons dashicons-star-filled" aria-hidden="true"></span>
-						<?php esc_html_e( 'Activate PRO', 'niche-blog' ); ?>
-					</a>
-				<?php endif; ?>
 				<a class="nb-admin-button nb-admin-button-primary" href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>">
 					<span class="dashicons dashicons-customizer" aria-hidden="true"></span>
 					<?php esc_html_e( 'Open Customizer', 'niche-blog' ); ?>
@@ -510,7 +363,6 @@ function niche_blog_render_admin_dashboard() {
 
 		<nav class="nb-admin-tabs" aria-label="<?php esc_attr_e( 'Dashboard sections', 'niche-blog' ); ?>">
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=niche-blog' ) ); ?>" class="<?php echo 'dashboard' === $tab ? 'is-active' : ''; ?>"><span class="dashicons dashicons-dashboard" aria-hidden="true"></span> <?php esc_html_e( 'Dashboard', 'niche-blog' ); ?></a>
-			<a href="<?php echo esc_url( admin_url( 'admin.php?page=niche-blog&tab=pro' ) ); ?>" class="nb-admin-tab-pro <?php echo 'pro' === $tab ? 'is-active' : ''; ?>"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span> <?php esc_html_e( 'PRO Features', 'niche-blog' ); ?></a>
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=niche-blog&tab=about' ) ); ?>" class="nb-admin-tab-about <?php echo 'about' === $tab ? 'is-active' : ''; ?>"><span aria-hidden="true">👨‍💻</span> <?php esc_html_e( 'About Developer', 'niche-blog' ); ?></a>
 		</nav>
 
@@ -521,15 +373,7 @@ function niche_blog_render_admin_dashboard() {
 			return;
 		}
 
-		if ( 'pro' === $tab ) {
-			niche_blog_dashboard_pro_tab( $features, $buy_url );
-			echo '</div>';
-			return;
-		}
 		?>
-		<?php if ( ! $pro_active && ! $pro_installed ) : ?>
-			<?php niche_blog_dashboard_pro_promo( $buy_url, count( $features ), true ); ?>
-		<?php endif; ?>
 		<div class="nb-admin-status-grid">
 			<div class="nb-admin-card nb-admin-stat">
 				<p class="nb-admin-stat-label"><?php esc_html_e( 'Site health', 'niche-blog' ); ?></p>
@@ -547,10 +391,8 @@ function niche_blog_render_admin_dashboard() {
 				<p class="nb-admin-stat-label"><?php esc_html_e( 'AI readiness', 'niche-blog' ); ?></p>
 				<p class="nb-admin-pills">
 					<span class="nb-admin-pill <?php echo ( get_theme_mod( 'seo_schema', true ) || $seo_plugin ) ? 'is-on' : 'is-off'; ?>"><?php esc_html_e( 'Schema', 'niche-blog' ); ?></span>
-					<span class="nb-admin-pill is-pro"><span class="dashicons dashicons-lock" aria-hidden="true"></span> llms.txt</span>
-					<span class="nb-admin-pill is-pro"><span class="dashicons dashicons-lock" aria-hidden="true"></span> Markdown</span>
 				</p>
-				<p class="nb-admin-stat-note"><a href="<?php echo esc_url( admin_url( 'admin.php?page=niche-blog&tab=pro' ) ); ?>"><?php esc_html_e( 'llms.txt and Markdown are PRO features', 'niche-blog' ); ?></a></p>
+				<p class="nb-admin-stat-note"><?php esc_html_e( 'Structured data for search and AI answers', 'niche-blog' ); ?></p>
 			</div>
 		</div>
 

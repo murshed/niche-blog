@@ -67,14 +67,19 @@ function niche_blog_pro_lock_groups() {
 		),
 		'layout'       => array(
 			'remove'   => true,
-			'label'    => __( 'Sidebar and Width Controls', 'niche-blog' ),
-			'text'     => __( 'Choose the sidebar position for each type of page and the page container width.', 'niche-blog' ),
+			'label'    => __( 'Page Layout and Sidebars', 'niche-blog' ),
+			'text'     => __( 'Set the maximum content width, the container style of each page type and the sidebar position. The free theme uses a 1200 px content width.', 'niche-blog' ),
 			'settings' => array(
-				'page_container_width' => 'default',
-				'blog_sidebar'         => 'no-sidebar',
-				'single_post_sidebar'  => 'right-sidebar',
-				'archive_sidebar'      => 'right-sidebar',
-				'page_sidebar'         => 'right-sidebar',
+				'design_container_width'  => 1200,
+				'page_container_width'    => 'default',
+				'container_width_blog'    => 'inherit',
+				'container_width_single'  => 'inherit',
+				'container_width_archive' => 'inherit',
+				'container_width_page'    => 'inherit',
+				'blog_sidebar'            => 'no-sidebar',
+				'single_post_sidebar'     => 'right-sidebar',
+				'archive_sidebar'         => 'right-sidebar',
+				'page_sidebar'            => 'right-sidebar',
 			),
 		),
 		'performance'  => array(
@@ -216,20 +221,6 @@ function niche_blog_pro_lock_customizer( $wp_customize ) {
 			$wp_customize->remove_section( $section );
 			continue;
 		}
-
-		$wp_customize->add_control(
-			new Niche_Blog_Pro_Note_Control(
-				$wp_customize,
-				'nb_pro_lock_' . $slug,
-				array(
-					'label'       => $group['label'],
-					'description' => $group['text'],
-					'section'     => $section,
-					'settings'    => array(),
-					'priority'    => $priority,
-				)
-			)
-		);
 	}
 
 	// The Custom tile of the color profile list is a PRO option too.
@@ -237,5 +228,48 @@ function niche_blog_pro_lock_customizer( $wp_customize ) {
 
 	if ( $profile && isset( $profile->choices['custom'] ) ) {
 		unset( $profile->choices['custom'] );
+	}
+
+	niche_blog_prune_empty_headings( $wp_customize );
+}
+
+/**
+ * Remove group headings that no longer have an option under them.
+ *
+ * In the free theme the PRO options are gone, which can leave a heading alone.
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer manager.
+ * @return void
+ */
+function niche_blog_prune_empty_headings( $wp_customize ) {
+	$by_section = array();
+
+	foreach ( $wp_customize->controls() as $control ) {
+		if ( 0 === strpos( $control->id, 'org_h_' ) || ! empty( $control->section ) ) {
+			$by_section[ $control->section ][] = $control;
+		}
+	}
+
+	foreach ( $by_section as $controls ) {
+		usort(
+			$controls,
+			static function ( $a, $b ) {
+				return $a->priority <=> $b->priority;
+			}
+		);
+
+		$count = count( $controls );
+
+		foreach ( $controls as $index => $control ) {
+			if ( 0 !== strpos( $control->id, 'org_h_' ) ) {
+				continue;
+			}
+
+			$next = $index + 1 < $count ? $controls[ $index + 1 ] : null;
+
+			if ( ! $next || 0 === strpos( $next->id, 'org_h_' ) ) {
+				$wp_customize->remove_control( $control->id );
+			}
+		}
 	}
 }
