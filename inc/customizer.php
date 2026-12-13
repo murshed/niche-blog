@@ -30,6 +30,9 @@ function niche_blog_customize_register( $wp_customize ) {
 	// Load the reset settings control.
 	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-reset-control.php' );
 
+	// Load the PRO information card shown while the PRO plugin is not active.
+	require_once get_theme_file_path( 'inc/customizer/pro-card.php' );
+
 	// Load the social icon order control.
 	require_once get_theme_file_path( 'inc/customizer/class-niche-blog-social-order-control.php' );
 
@@ -139,12 +142,26 @@ function niche_blog_customize_controls_js() {
 		true
 	);
 
+	// The Customizer does not export default values, so hand them to the reset icons.
+	global $wp_customize;
+
+	$niche_blog_defaults = array();
+
+	if ( $wp_customize instanceof WP_Customize_Manager ) {
+		foreach ( $wp_customize->settings() as $niche_blog_setting ) {
+			if ( null !== $niche_blog_setting->default ) {
+				$niche_blog_defaults[ $niche_blog_setting->id ] = $niche_blog_setting->default;
+			}
+		}
+	}
+
 	wp_localize_script(
 		'niche-blog-customizer-field-reset',
 		'nicheBlogFieldReset',
 		array(
-			'label' => __( 'Reset', 'niche-blog' ),
-			'title' => __( 'Restore the default value', 'niche-blog' ),
+			'label'    => __( 'Reset', 'niche-blog' ),
+			'title'    => __( 'Reset to the default value', 'niche-blog' ),
+			'defaults' => $niche_blog_defaults,
 		)
 	);
 

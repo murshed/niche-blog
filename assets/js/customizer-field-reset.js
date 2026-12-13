@@ -48,20 +48,30 @@
 			return;
 		}
 
-		meta = ( api.settings.settings || {} )[ setting.id ];
-
-		if ( ! meta || ! Object.prototype.hasOwnProperty.call( meta, 'default' ) ) {
+		if ( ! strings.defaults || ! Object.prototype.hasOwnProperty.call( strings.defaults, setting.id ) ) {
 			return;
 		}
+
+		meta = { 'default': strings.defaults[ setting.id ] };
 
 		button = document.createElement( 'button' );
 		button.type = 'button';
 		button.className = 'nb-field-reset';
 		button.hidden = true;
-		button.innerHTML = '<span class="dashicons dashicons-undo" aria-hidden="true"></span>' + ( strings.label || 'Reset' );
-		button.setAttribute( 'title', strings.title || 'Restore the default value' );
+		button.setAttribute( 'title', strings.title || 'Reset to the default value' );
+		button.setAttribute( 'aria-label', strings.title || 'Reset to the default value' );
 
-		control.container.append( button );
+		var title = control.container.find( '.customize-control-title' ).first();
+
+		if ( title.length ) {
+			// A small undo icon in the title row, on the right.
+			button.className += ' nb-field-reset-icon';
+			button.innerHTML = '<span class="dashicons dashicons-undo" aria-hidden="true"></span>';
+			title.addClass( 'has-reset' ).append( button );
+		} else {
+			button.innerHTML = '<span class="dashicons dashicons-undo" aria-hidden="true"></span>' + ( strings.label || 'Reset' );
+			control.container.append( button );
+		}
 
 		function update() {
 			button.hidden = same( setting.get(), meta.default );

@@ -114,8 +114,8 @@ function niche_blog_dashboard_apply_post() {
 	$image = isset( $_POST['seo_default_image'] ) ? esc_url_raw( wp_unslash( $_POST['seo_default_image'] ) ) : '';
 	set_theme_mod( 'seo_default_image', $image );
 
-	$type = isset( $_POST['seo_publisher_type'] ) ? sanitize_key( wp_unslash( $_POST['seo_publisher_type'] ) ) : 'organization';
-	set_theme_mod( 'seo_publisher_type', in_array( $type, array( 'organization', 'person' ), true ) ? $type : 'organization' );
+	$type = isset( $_POST['seo_publisher_type'] ) ? sanitize_key( wp_unslash( $_POST['seo_publisher_type'] ) ) : 'person';
+	set_theme_mod( 'seo_publisher_type', in_array( $type, array( 'organization', 'person' ), true ) ? $type : 'person' );
 	// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 	return $on . '/' . $all;
@@ -263,14 +263,14 @@ function niche_blog_dashboard_toggle( $key, $toggle ) {
 }
 
 /**
- * Current dashboard tab: dashboard or about.
+ * Current dashboard tab: dashboard, health or about.
  *
  * @return string
  */
 function niche_blog_dashboard_tab() {
 	$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 
-	return 'about' === $tab ? 'about' : 'dashboard';
+	return in_array( $tab, array( 'about', 'health' ), true ) ? $tab : 'dashboard';
 }
 
 /**
@@ -363,6 +363,7 @@ function niche_blog_render_admin_dashboard() {
 
 		<nav class="nb-admin-tabs" aria-label="<?php esc_attr_e( 'Dashboard sections', 'niche-blog' ); ?>">
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=niche-blog' ) ); ?>" class="<?php echo 'dashboard' === $tab ? 'is-active' : ''; ?>"><span class="dashicons dashicons-dashboard" aria-hidden="true"></span> <?php esc_html_e( 'Dashboard', 'niche-blog' ); ?></a>
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=niche-blog&tab=health' ) ); ?>" class="<?php echo 'health' === $tab ? 'is-active' : ''; ?>"><span class="dashicons dashicons-clipboard" aria-hidden="true"></span> <?php esc_html_e( 'Site health checklist', 'niche-blog' ); ?></a>
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=niche-blog&tab=about' ) ); ?>" class="nb-admin-tab-about <?php echo 'about' === $tab ? 'is-active' : ''; ?>"><span aria-hidden="true">👨‍💻</span> <?php esc_html_e( 'About Developer', 'niche-blog' ); ?></a>
 		</nav>
 
@@ -373,28 +374,86 @@ function niche_blog_render_admin_dashboard() {
 			return;
 		}
 
+		if ( 'health' === $tab ) {
+			?>
+			<div class="nb-admin-layout">
+				<main class="nb-admin-main">
+				<section class="nb-admin-section-card">
+					<div class="nb-admin-section-heading">
+						<div>
+							<h2><span class="dashicons dashicons-clipboard" aria-hidden="true"></span> <?php esc_html_e( 'Site health checklist', 'niche-blog' ); ?></h2>
+							<p><?php esc_html_e( 'Quick wins for search, AI and speed.', 'niche-blog' ); ?></p>
+						</div>
+					</div>
+					<ul class="nb-admin-checks">
+						<?php foreach ( $checks as $check ) : ?>
+							<li class="nb-admin-check is-<?php echo esc_attr( $check['status'] ); ?>">
+								<span class="nb-admin-check-icon dashicons <?php echo 'good' === $check['status'] ? 'dashicons-yes-alt' : ( 'info' === $check['status'] ? 'dashicons-info' : 'dashicons-warning' ); ?>" aria-hidden="true"></span>
+								<div>
+									<strong><?php echo esc_html( $check['label'] ); ?></strong>
+									<p><?php echo esc_html( $check['detail'] ); ?></p>
+								</div>
+								<?php if ( $check['url'] ) : ?>
+									<a class="nb-admin-check-link" href="<?php echo esc_url( $check['url'] ); ?>"><?php echo 'good' === $check['status'] ? esc_html__( 'View', 'niche-blog' ) : esc_html__( 'Fix', 'niche-blog' ); ?></a>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				</section>
+				</main>
+			</div>
+			</div>
+			<?php
+			return;
+		}
+
 		?>
-		<div class="nb-admin-status-grid">
-			<div class="nb-admin-card nb-admin-stat">
-				<p class="nb-admin-stat-label"><?php esc_html_e( 'Site health', 'niche-blog' ); ?></p>
-				<p class="nb-admin-score nb-admin-score-<?php echo esc_attr( $score_cls ); ?>"><?php echo esc_html( $score . '%' ); ?></p>
-				<div class="nb-admin-bar nb-admin-bar-<?php echo esc_attr( $score_cls ); ?>" aria-hidden="true"><span style="width: <?php echo esc_attr( (string) $score ); ?>%"></span></div>
-				<p class="nb-admin-stat-note"><?php echo esc_html( sprintf( /* translators: 1: passed checks, 2: total checks. */ __( '%1$d of %2$d checks passed', 'niche-blog' ), $good, $total ) ); ?></p>
+		<section class="nb-hero is-<?php echo esc_attr( $score_cls ); ?>">
+			<div class="nb-hero-main">
+				<p class="nb-hero-eyebrow"><?php esc_html_e( 'Your site at a glance', 'niche-blog' ); ?></p>
+				<h2>
+					<?php
+					if ( $score >= 80 ) {
+						esc_html_e( 'Looking great. Your site is in top shape.', 'niche-blog' );
+					} elseif ( $score >= 55 ) {
+						esc_html_e( 'Good start. A few quick wins are left.', 'niche-blog' );
+					} else {
+						esc_html_e( 'Let us tune your site. It takes a few minutes.', 'niche-blog' );
+					}
+					?>
+				</h2>
+				<p><?php esc_html_e( 'Turn on the features you want below, check the site health list, and style everything in the Customizer.', 'niche-blog' ); ?></p>
+				<div class="nb-hero-actions">
+					<a class="nb-hero-btn is-primary" href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>"><span class="dashicons dashicons-customizer" aria-hidden="true"></span><?php esc_html_e( 'Open Customizer', 'niche-blog' ); ?></a>
+					<a class="nb-hero-btn" href="<?php echo esc_url( admin_url( 'admin.php?page=niche-blog&tab=health' ) ); ?>"><span class="dashicons dashicons-clipboard" aria-hidden="true"></span><?php esc_html_e( 'Site health checklist', 'niche-blog' ); ?></a>
+				</div>
 			</div>
-			<div class="nb-admin-card nb-admin-stat">
-				<p class="nb-admin-stat-label"><?php esc_html_e( 'Features enabled', 'niche-blog' ); ?></p>
-				<p class="nb-admin-score" data-nb-on-count><?php echo esc_html( $on . '/' . $all ); ?></p>
-				<div class="nb-admin-bar" aria-hidden="true"><span style="width: <?php echo esc_attr( (string) ( $all ? (int) round( $on / $all * 100 ) : 0 ) ); ?>%"></span></div>
-				<p class="nb-admin-stat-note"><?php esc_html_e( 'Switches turned on below', 'niche-blog' ); ?></p>
+			<div class="nb-hero-stats">
+				<div class="nb-hero-stat">
+					<div class="nb-hero-ring" style="--p: <?php echo esc_attr( (string) $score ); ?>"><span><?php echo esc_html( $score . '%' ); ?></span></div>
+					<div>
+						<p class="nb-hero-stat-label"><?php esc_html_e( 'Site health', 'niche-blog' ); ?></p>
+						<p class="nb-hero-stat-note"><?php echo esc_html( sprintf( /* translators: 1: passed checks, 2: total checks. */ __( '%1$d of %2$d checks passed', 'niche-blog' ), $good, $total ) ); ?></p>
+					</div>
+				</div>
+				<div class="nb-hero-stat">
+					<div class="nb-hero-number" data-nb-on-count><?php echo esc_html( $on . '/' . $all ); ?></div>
+					<div>
+						<p class="nb-hero-stat-label"><?php esc_html_e( 'Features enabled', 'niche-blog' ); ?></p>
+						<p class="nb-hero-stat-note"><?php esc_html_e( 'Switches turned on below', 'niche-blog' ); ?></p>
+					</div>
+				</div>
+				<div class="nb-hero-stat">
+					<div class="nb-hero-number is-pill <?php echo ( get_theme_mod( 'seo_schema', true ) || $seo_plugin ) ? 'is-on' : 'is-off'; ?>"><?php echo ( get_theme_mod( 'seo_schema', true ) || $seo_plugin ) ? esc_html__( 'On', 'niche-blog' ) : esc_html__( 'Off', 'niche-blog' ); ?></div>
+					<div>
+						<p class="nb-hero-stat-label"><?php esc_html_e( 'AI readiness', 'niche-blog' ); ?></p>
+						<p class="nb-hero-stat-note"><?php esc_html_e( 'Structured data for search and AI answers', 'niche-blog' ); ?></p>
+					</div>
+				</div>
 			</div>
-			<div class="nb-admin-card nb-admin-stat">
-				<p class="nb-admin-stat-label"><?php esc_html_e( 'AI readiness', 'niche-blog' ); ?></p>
-				<p class="nb-admin-pills">
-					<span class="nb-admin-pill <?php echo ( get_theme_mod( 'seo_schema', true ) || $seo_plugin ) ? 'is-on' : 'is-off'; ?>"><?php esc_html_e( 'Schema', 'niche-blog' ); ?></span>
-				</p>
-				<p class="nb-admin-stat-note"><?php esc_html_e( 'Structured data for search and AI answers', 'niche-blog' ); ?></p>
-			</div>
-		</div>
+		</section>
+
+		<?php niche_blog_dashboard_cta_strip(); ?>
 
 		<div class="nb-admin-layout">
 			<main class="nb-admin-main">
@@ -423,7 +482,7 @@ function niche_blog_render_admin_dashboard() {
 								<div class="nb-admin-fields">
 									<div class="nb-field-wide">
 										<span class="nb-field-label" id="nb-publisher-label"><?php esc_html_e( 'This site is published by', 'niche-blog' ); ?></span>
-										<?php $publisher = get_theme_mod( 'seo_publisher_type', 'organization' ); ?>
+										<?php $publisher = get_theme_mod( 'seo_publisher_type', 'person' ); ?>
 										<div class="nb-choice-group" role="radiogroup" aria-labelledby="nb-publisher-label">
 											<label class="nb-choice">
 												<input type="radio" name="seo_publisher_type" value="person" <?php checked( 'person', $publisher ); ?> />
@@ -433,7 +492,7 @@ function niche_blog_render_admin_dashboard() {
 												</span>
 											</label>
 											<label class="nb-choice">
-												<input type="radio" name="seo_publisher_type" value="organization" <?php checked( 'person' !== $publisher ); ?> />
+												<input type="radio" name="seo_publisher_type" value="organization" <?php checked( 'organization', $publisher ); ?> />
 												<span class="nb-choice-card">
 													<span class="dashicons dashicons-building" aria-hidden="true"></span>
 													<span class="nb-choice-text"><strong><?php esc_html_e( 'Organization or brand', 'niche-blog' ); ?></strong><span><?php esc_html_e( 'A company, publication or team', 'niche-blog' ); ?></span></span>
@@ -473,29 +532,6 @@ function niche_blog_render_admin_dashboard() {
 						<button type="submit" class="nb-admin-button nb-admin-button-primary"><?php esc_html_e( 'Save changes', 'niche-blog' ); ?></button>
 					</p>
 				</form>
-
-				<section class="nb-admin-section-card">
-					<div class="nb-admin-section-heading">
-						<div>
-							<h2><span class="dashicons dashicons-clipboard" aria-hidden="true"></span> <?php esc_html_e( 'Site health checklist', 'niche-blog' ); ?></h2>
-							<p><?php esc_html_e( 'Quick wins for search, AI and speed.', 'niche-blog' ); ?></p>
-						</div>
-					</div>
-					<ul class="nb-admin-checks">
-						<?php foreach ( $checks as $check ) : ?>
-							<li class="nb-admin-check is-<?php echo esc_attr( $check['status'] ); ?>">
-								<span class="nb-admin-check-icon dashicons <?php echo 'good' === $check['status'] ? 'dashicons-yes-alt' : ( 'info' === $check['status'] ? 'dashicons-info' : 'dashicons-warning' ); ?>" aria-hidden="true"></span>
-								<div>
-									<strong><?php echo esc_html( $check['label'] ); ?></strong>
-									<p><?php echo esc_html( $check['detail'] ); ?></p>
-								</div>
-								<?php if ( $check['url'] ) : ?>
-									<a class="nb-admin-check-link" href="<?php echo esc_url( $check['url'] ); ?>"><?php echo 'good' === $check['status'] ? esc_html__( 'View', 'niche-blog' ) : esc_html__( 'Fix', 'niche-blog' ); ?></a>
-								<?php endif; ?>
-							</li>
-						<?php endforeach; ?>
-					</ul>
-				</section>
 
 				<section class="nb-admin-section-card nb-admin-shop">
 					<div class="nb-shop-copy">
@@ -537,6 +573,8 @@ function niche_blog_render_admin_dashboard() {
 						</div>
 					</div>
 				</section>
+
+				<?php niche_blog_plugin_suggestions_card(); ?>
 			</main>
 
 			<aside class="nb-admin-sidebar">

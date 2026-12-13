@@ -94,7 +94,7 @@ function niche_blog_pro_lock_groups() {
 		),
 		'images'       => array(
 			'label'    => __( 'Image Extras', 'niche-blog' ),
-			'text'     => __( 'Lazy load control, click-to-enlarge lightbox, image hover zoom and automatic WebP or AVIF conversion.', 'niche-blog' ),
+			'text'     => __( 'Photo 3:2, classic 4:3 and original-proportions image shapes, the single post image shape, lazy load control, lightbox, image hover zoom and automatic WebP or AVIF conversion.', 'niche-blog' ),
 			'settings' => array(
 				'perf_lazy_load' => true,
 				'perf_lightbox'  => false,
@@ -221,6 +221,37 @@ function niche_blog_pro_lock_customizer( $wp_customize ) {
 			$wp_customize->remove_section( $section );
 			continue;
 		}
+
+		$wp_customize->add_control(
+			new Niche_Blog_Pro_Note_Control(
+				$wp_customize,
+				'nb_pro_lock_' . $slug,
+				array(
+					'label'       => $group['label'],
+					'description' => $group['text'],
+					'section'     => $section,
+					'settings'    => array(),
+					'priority'    => $priority,
+				)
+			)
+		);
+	}
+
+	// Per page type button styles exist only in the PRO plugin, so the note is added by hand.
+	if ( $wp_customize->get_section( 'nb_section_buttons' ) ) {
+		$wp_customize->add_control(
+			new Niche_Blog_Pro_Note_Control(
+				$wp_customize,
+				'nb_pro_lock_button_styles',
+				array(
+					'label'       => __( 'Button Style per Page Type', 'niche-blog' ),
+					'description' => __( 'Choose filled or outlined buttons separately for the homepage, archives, single posts and pages.', 'niche-blog' ),
+					'section'     => 'nb_section_buttons',
+					'settings'    => array(),
+					'priority'    => 8,
+				)
+			)
+		);
 	}
 
 	// The Custom tile of the color profile list is a PRO option too.

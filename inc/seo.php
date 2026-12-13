@@ -292,7 +292,7 @@ function niche_blog_seo_schema() {
 	$page_url   = is_wp_error( $page_url ) ? $niche_blog_home : $page_url;
 	$logo_id    = get_theme_mod( 'custom_logo' );
 	$logo_url   = $logo_id ? wp_get_attachment_image_url( $logo_id, 'full' ) : get_site_icon_url( 512 );
-	$publisher  = 'person' === get_theme_mod( 'seo_publisher_type', 'organization' ) ? 'Person' : 'Organization';
+	$publisher  = 'person' === get_theme_mod( 'seo_publisher_type', 'person' ) ? 'Person' : 'Organization';
 	$same_as    = array();
 
 	foreach ( array_keys( niche_blog_social_networks() ) as $network ) {

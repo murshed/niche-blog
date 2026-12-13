@@ -262,8 +262,6 @@ p.has-drop-cap:not(:focus)::first-letter {
 
 .wp-block-button .wp-block-button__link:hover,
 .wp-block-button .wp-block-button__link:focus {
-	background-color: var(--nb-accent, #054e6d);
-    color: var(--nb-on-accent, #fff);
 	-webkit-box-shadow: none;
 	box-shadow: none;
 }
@@ -352,45 +350,45 @@ p.has-drop-cap:not(:focus)::first-letter {
 /* Background Color */
 
 .has-blue-background-color {
-    background-color: var(--nb-accent, #054e6d);
+    background-color: var(--nb-accent, #054e6d) !important;
 }
 
 .has-green-background-color {
-    background-color: #07d79c;
+    background-color: #07d79c !important;
 }
 
 .has-orange-background-color {
-    background-color: #ff8737;
+    background-color: #ff8737 !important;
 }
 
 .has-black-background-color {
-    background-color: #2f3633;
+    background-color: #2f3633 !important;
 }
 
 .has-grey-background-color {
-    background-color: #82868b;
+    background-color: #82868b !important;
 }
 
 /* Text Color */
 
 .has-blue-color {
-    color: #2c7dfa;
+    color: #2c7dfa !important;
 }
 
 .has-green-color {
-    color: #07d79c;
+    color: #07d79c !important;
 }
 
 .has-orange-color {
-    color: #ff8737;
+    color: #ff8737 !important;
 }
 
 .has-black-color {
-    color: #2f3633;
+    color: #2f3633 !important;
 }
 
 .has-grey-color {
-    color: #82868b;
+    color: #82868b !important;
 }
 
 /*--------------------------------------------------------------

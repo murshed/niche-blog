@@ -510,6 +510,10 @@ function niche_blog_dynamic_css() {
 		if ( 'inherit' === $shape_key ) {
 			$shape_key = $shape_base;
 		}
+		// Photo 3:2, classic 4:3 and original proportions need the extension plugin; without it the theme default applies.
+		if ( ! defined( 'NICHE_BLOG_PRO_VERSION' ) && in_array( $shape_key, array( '3-2', '4-3', 'original' ), true ) ) {
+			$shape_key = 'default';
+		}
 		$shape_sel = array();
 		foreach ( explode( ',', $shape_scope ) as $shape_body ) {
 			$shape_sel[] = $shape_body . '.nb-layout-grid .blog-post-item .featured-image img';
@@ -520,7 +524,7 @@ function niche_blog_dynamic_css() {
 		if ( isset( $shape_ratios[ $shape_key ] ) ) {
 			$css .= "{$shape_sel}{aspect-ratio:{$shape_ratios[ $shape_key ]};object-fit:cover;}";
 		} elseif ( 'original' === $shape_key ) {
-			$css .= "{$shape_sel}{aspect-ratio:auto;height:auto;object-fit:contain;}";
+			$css .= "{$shape_sel}{aspect-ratio:revert-layer;height:auto;object-fit:contain;}";
 			foreach ( explode( ',', $shape_scope ) as $shape_body ) {
 				$css .= "{$shape_body}.nb-layout-list .featured-image{align-self:flex-start;}";
 			}
@@ -545,6 +549,101 @@ function niche_blog_dynamic_css() {
 	}
 	if ( isset( $logo_radii[ $logo_key ] ) && 'none' !== $logo_key ) {
 		$css .= ":root{--nb-logo-radius:{$logo_radii[ $logo_key ]};}";
+	}
+
+	// One style for filled and outlined buttons: same shape, size, border and text.
+	$btn_radii   = array( 'square' => '0', 'soft' => '6px', 'rounded' => '10px', 'pill' => '999px' );
+	$btn_sizes   = array(
+		'small'  => array( '8px', '18px', '13px' ),
+		'medium' => array( '12px', '26px', '15px' ),
+		'large'  => array( '16px', '34px', '17px' ),
+	);
+	$btn_shape   = (string) niche_blog_option( 'btn_shape', 'rounded' );
+	$btn_size    = (string) niche_blog_option( 'btn_size', 'medium' );
+	$btn_border  = max( 1, min( 3, absint( niche_blog_option( 'btn_border', 2 ) ) ) );
+	$btn_weight  = in_array( (string) niche_blog_option( 'btn_weight', '700' ), array( '500', '600', '700', '800' ), true ) ? (string) niche_blog_option( 'btn_weight', '700' ) : '700';
+	$btn_case    = niche_blog_option( 'btn_uppercase', false ) ? 'uppercase' : 'none';
+	$btn_spacing = niche_blog_option( 'btn_uppercase', false ) ? '.06em' : 'normal';
+	$btn_radius  = isset( $btn_radii[ $btn_shape ] ) ? $btn_radii[ $btn_shape ] : $btn_radii['rounded'];
+	$btn_pad     = isset( $btn_sizes[ $btn_size ] ) ? $btn_sizes[ $btn_size ] : $btn_sizes['medium'];
+	$btn_look    = "padding:{$btn_pad[0]} {$btn_pad[1]};font-size:{$btn_pad[2]};font-weight:{$btn_weight};line-height:1.3;letter-spacing:{$btn_spacing};text-transform:{$btn_case};text-decoration:none;border-radius:{$btn_radius};border-width:{$btn_border}px;border-style:solid;box-sizing:border-box;";
+
+	// Block editor buttons (filled and outlined): selectors are specific enough to win over the block library.
+	$css .= "body .wp-block-button .wp-block-button__link,body .wp-block-button__link.wp-element-button,body .wp-block-button.is-style-fill>.wp-block-button__link{{$btn_look}border-color:transparent;}";
+	$css .= "body .wp-block-button.is-style-outline>.wp-block-button__link,body .wp-block-button__link.is-style-outline{{$btn_look}border-color:currentColor;}";
+	// Buttons in forms, comments, search and file blocks.
+	$css .= "body .wp-block-search__button,body .wp-block-file .wp-block-file__button,body input[type=\"submit\"],body input[type=\"button\"],body input[type=\"reset\"],body .button,body .btn,body .reply a{{$btn_look}}";
+
+	// Default colors for block buttons without their own colors, so filled and outlined buttons use the same accent.
+	$css .= 'body .wp-block-button:not(.is-style-outline)>.wp-block-button__link:not(.has-background){background-color:var(--nb-accent,#1d6ae0);}';
+	$css .= 'body .wp-block-button:not(.is-style-outline)>.wp-block-button__link:not(.has-text-color){color:var(--nb-on-accent,#fff);}';
+	$css .= 'body .wp-block-button.is-style-outline>.wp-block-button__link:not(.has-text-color){color:var(--nb-accent-ink,var(--nb-accent,#1d6ae0));}';
+	$css .= 'body .wp-block-button.is-style-outline>.wp-block-button__link:not(.has-background){background-color:transparent;}';
+	// Outlined hover: a soft tint of the button's own color. The text and the border keep their color, so it works for any color.
+	$css .= 'body .wp-block-button.is-style-outline>.wp-block-button__link:not(.has-background):hover,body .wp-block-button.is-style-outline>.wp-block-button__link:not(.has-background):focus-visible{background-color:rgba(29,106,224,.12);background-color:color-mix(in srgb,currentColor 14%,transparent);}';
+	$css .= 'body .wp-block-button.is-style-outline>.wp-block-button__link:not(.has-text-color):hover,body .wp-block-button.is-style-outline>.wp-block-button__link:not(.has-text-color):focus-visible{color:var(--nb-accent-ink,var(--nb-accent,#1d6ae0));}';
+	$css .= 'body .wp-block-button:not(.is-style-outline)>.wp-block-button__link:not(.has-text-color):hover{color:var(--nb-on-accent,#fff);}';
+
+	// Hover effect, shadow and letter spacing for every button.
+	$btn_all = 'body .wp-block-button .wp-block-button__link,body .wp-block-search__button,body .wp-block-file .wp-block-file__button,body input[type="submit"],body input[type="button"],body input[type="reset"],body .button,body .btn,body .reply a';
+	$btn_all_hover = 'body .wp-block-button .wp-block-button__link:hover,body .wp-block-button .wp-block-button__link:focus-visible,body .wp-block-search__button:hover,body .wp-block-file .wp-block-file__button:hover,body input[type="submit"]:hover,body input[type="button"]:hover,body input[type="reset"]:hover,body .button:hover,body .btn:hover,body .reply a:hover';
+	$btn_shadows = array(
+		'soft'   => '0 4px 12px rgba(15,23,42,.16)',
+		'strong' => '0 10px 24px rgba(15,23,42,.28)',
+	);
+	$btn_shadow  = (string) niche_blog_option( 'btn_shadow', 'none' );
+	$btn_hover_k = (string) niche_blog_option( 'btn_hover', 'darken' );
+	$btn_track   = (string) niche_blog_option( 'btn_spacing', 'normal' );
+
+	$css .= "{$btn_all}{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease,filter .2s ease;}";
+
+	if ( isset( $btn_shadows[ $btn_shadow ] ) ) {
+		$css .= "{$btn_all}{box-shadow:{$btn_shadows[ $btn_shadow ]};}";
+	} else {
+		$css .= "{$btn_all}{box-shadow:none;}";
+	}
+
+	if ( 'wide' === $btn_track && 'uppercase' !== $btn_case ) {
+		$css .= "{$btn_all}{letter-spacing:.06em;}";
+	}
+
+	switch ( $btn_hover_k ) {
+		case 'none':
+			$css .= "{$btn_all_hover}{filter:none;transform:none;}";
+			break;
+		case 'lift':
+			$css .= "{$btn_all_hover}{filter:none;transform:translateY(-2px);box-shadow:0 10px 22px rgba(15,23,42,.24);}";
+			break;
+		case 'grow':
+			$css .= "{$btn_all_hover}{filter:none;transform:scale(1.04);}";
+			break;
+		default:
+			$css .= "{$btn_all_hover}{filter:brightness(.92);transform:none;}";
+	}
+
+	// Content that holds only buttons must not shrink to the width of the buttons.
+	$css .= 'body.single .blog-post-item .entry-content,body.page .entry-content{width:100%;box-sizing:border-box;}';
+	$css .= 'body.single-post .blog-post-item .entry-content{padding-left:20px;padding-right:20px;}';
+	$css .= 'body .entry-content .wp-block-buttons{margin-top:0;margin-bottom:16px;gap:12px;}body .entry-content .wp-block-buttons:last-child{margin-bottom:0;}';
+	$css .= '@media (max-width:600px){body.single-post .blog-post-item .entry-content{padding-left:14px;padding-right:14px;}}';
+
+	// Filled or outlined style for the buttons the theme draws itself (forms, comments, search).
+	$btn_theme_sel = array( 'input[type="submit"]', 'input[type="button"]', 'input[type="reset"]', '.button', '.btn', '.reply a', '.wp-block-search__button', '.wp-block-file .wp-block-file__button' );
+	$btn_normal    = array();
+	$btn_hover     = array();
+	foreach ( $btn_theme_sel as $btn_one ) {
+		$btn_normal[] = 'body ' . $btn_one;
+		$btn_hover[]  = 'body ' . $btn_one . ':hover';
+	}
+	$btn_normal = implode( ',', $btn_normal );
+	$btn_hover  = implode( ',', $btn_hover );
+
+	if ( 'outlined' === niche_blog_option( 'btn_style', 'filled' ) ) {
+		$css .= "{$btn_normal}{background-color:transparent;color:var(--nb-accent-ink,var(--nb-accent,#1d6ae0));border-color:var(--nb-accent,#1d6ae0);}";
+		$css .= "{$btn_hover}{background-color:rgba(29,106,224,.12);background-color:color-mix(in srgb,var(--nb-accent,#1d6ae0) 14%,transparent);color:var(--nb-accent-ink,var(--nb-accent,#1d6ae0));}";
+	} else {
+		$css .= "{$btn_normal}{background-color:var(--nb-accent,#1d6ae0);color:var(--nb-on-accent,#fff);border-color:var(--nb-accent,#1d6ae0);}";
+		$css .= "{$btn_hover}{background-color:var(--nb-accent,#1d6ae0);color:var(--nb-on-accent,#fff);}";
 	}
 
 	// Site title and tagline style.

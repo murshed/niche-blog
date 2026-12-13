@@ -10,7 +10,7 @@ $wp_customize->add_panel(
 	'theme_option_panel',
 	array(
 		'title'       => __( 'Niche Blog Options', 'niche-blog' ),
-		'description' => __( 'Design, layout and reading experience controls for your blog.', 'niche-blog' ),
+		'description' => __( 'Design, layout and reading experience controls for your blog.', 'niche-blog' ) . niche_blog_customizer_pro_card(),
 		'priority'    => 10,
 		'capability'  => 'edit_theme_options',
 	)
@@ -718,10 +718,7 @@ $wp_customize->add_control(
 		'choices'     => array(
 			'default'  => __( 'Theme default (cropped)', 'niche-blog' ),
 			'16-9'     => __( 'Wide 16:9 (cropped)', 'niche-blog' ),
-			'3-2'      => __( 'Photo 3:2 (cropped)', 'niche-blog' ),
-			'4-3'      => __( 'Classic 4:3 (cropped)', 'niche-blog' ),
 			'1-1'      => __( 'Square 1:1 (cropped)', 'niche-blog' ),
-			'original' => __( 'Original proportions (no cropping)', 'niche-blog' ),
 		),
 		'priority'    => 11,
 	)
@@ -744,10 +741,7 @@ $wp_customize->add_control(
 		'choices'     => array(
 			'inherit'  => __( 'Same as homepage', 'niche-blog' ),
 			'16-9'     => __( 'Wide 16:9 (cropped)', 'niche-blog' ),
-			'3-2'      => __( 'Photo 3:2 (cropped)', 'niche-blog' ),
-			'4-3'      => __( 'Classic 4:3 (cropped)', 'niche-blog' ),
 			'1-1'      => __( 'Square 1:1 (cropped)', 'niche-blog' ),
-			'original' => __( 'Original proportions (no cropping)', 'niche-blog' ),
 		),
 		'priority'    => 12,
 	)
@@ -770,10 +764,7 @@ $wp_customize->add_control(
 		'choices'     => array(
 			'inherit'  => __( 'Same as homepage', 'niche-blog' ),
 			'16-9'     => __( 'Wide 16:9 (cropped)', 'niche-blog' ),
-			'3-2'      => __( 'Photo 3:2 (cropped)', 'niche-blog' ),
-			'4-3'      => __( 'Classic 4:3 (cropped)', 'niche-blog' ),
 			'1-1'      => __( 'Square 1:1 (cropped)', 'niche-blog' ),
-			'original' => __( 'Original proportions (no cropping)', 'niche-blog' ),
 		),
 		'priority'    => 13,
 	)
@@ -1111,6 +1102,170 @@ foreach ( $niche_blog_image_headings as $niche_blog_heading_id => $niche_blog_he
 		)
 	);
 }
+
+/* -------------------------------------------------------------------------
+ * Buttons: one style for filled and outlined buttons
+ * ---------------------------------------------------------------------- */
+$wp_customize->add_section(
+	'nb_section_buttons',
+	array(
+		'title'       => __( 'Buttons', 'niche-blog' ),
+		'description' => __( 'One look for every button: filled and outlined buttons in posts and pages, forms, comments and search share the same shape, size and text style.', 'niche-blog' ),
+		'panel'       => 'theme_option_panel',
+		'priority'    => 6,
+	)
+);
+
+$niche_blog_button_headings = array(
+	'buttons_heading_style' => array( 'dashicons-admin-customizer', __( 'Style', 'niche-blog' ), __( 'Filled or outlined buttons in forms, comments and search.', 'niche-blog' ), 5 ),
+	'buttons_heading_shape' => array( 'dashicons-admin-appearance', __( 'Shape and size', 'niche-blog' ), __( 'The outline of the button and how much room the text has.', 'niche-blog' ), 10 ),
+	'buttons_heading_text'  => array( 'dashicons-editor-textcolor', __( 'Text', 'niche-blog' ), __( 'How the button label is written.', 'niche-blog' ), 30 ),
+);
+
+foreach ( $niche_blog_button_headings as $niche_blog_heading_id => $niche_blog_heading ) {
+	$wp_customize->add_setting( $niche_blog_heading_id, array( 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_control(
+		new Niche_Blog_Heading_Control(
+			$wp_customize,
+			$niche_blog_heading_id,
+			array(
+				'label'       => $niche_blog_heading[1],
+				'description' => $niche_blog_heading[2],
+				'icon'        => $niche_blog_heading[0],
+				'section'     => 'nb_section_buttons',
+				'settings'    => array(),
+				'priority'    => $niche_blog_heading[3],
+			)
+		)
+	);
+}
+
+$niche_blog_button_selects = array(
+	'btn_style'  => array(
+		'label'       => __( 'Button style', 'niche-blog' ),
+		'description' => __( 'Buttons you add in the block editor keep the style chosen there.', 'niche-blog' ),
+		'default'     => 'filled',
+		'priority'    => 6,
+		'choices'     => array(
+			'filled'   => __( 'Filled', 'niche-blog' ),
+			'outlined' => __( 'Outlined', 'niche-blog' ),
+		),
+	),
+	'btn_shape'  => array(
+		'label'    => __( 'Corner shape', 'niche-blog' ),
+		'default'  => 'rounded',
+		'priority' => 11,
+		'choices'  => array(
+			'square'  => __( 'Square', 'niche-blog' ),
+			'soft'    => __( 'Slightly rounded', 'niche-blog' ),
+			'rounded' => __( 'Rounded', 'niche-blog' ),
+			'pill'    => __( 'Pill', 'niche-blog' ),
+		),
+	),
+	'btn_size'   => array(
+		'label'    => __( 'Size', 'niche-blog' ),
+		'default'  => 'medium',
+		'priority' => 12,
+		'choices'  => array(
+			'small'  => __( 'Small', 'niche-blog' ),
+			'medium' => __( 'Medium', 'niche-blog' ),
+			'large'  => __( 'Large', 'niche-blog' ),
+		),
+	),
+	'btn_border' => array(
+		'label'       => __( 'Border thickness', 'niche-blog' ),
+		'description' => __( 'Filled buttons keep the same border, so they match outlined buttons exactly.', 'niche-blog' ),
+		'default'     => '2',
+		'priority'    => 13,
+		'choices'     => array(
+			'1' => __( 'Thin (1 px)', 'niche-blog' ),
+			'2' => __( 'Medium (2 px)', 'niche-blog' ),
+			'3' => __( 'Thick (3 px)', 'niche-blog' ),
+		),
+	),
+	'btn_hover'   => array(
+		'label'       => __( 'Hover effect', 'niche-blog' ),
+		'description' => __( 'What a button does when the pointer is over it.', 'niche-blog' ),
+		'default'     => 'darken',
+		'priority'    => 14,
+		'choices'     => array(
+			'none'   => __( 'None', 'niche-blog' ),
+			'darken' => __( 'Darken', 'niche-blog' ),
+			'lift'   => __( 'Lift up', 'niche-blog' ),
+			'grow'   => __( 'Grow slightly', 'niche-blog' ),
+		),
+	),
+	'btn_shadow'  => array(
+		'label'    => __( 'Shadow', 'niche-blog' ),
+		'default'  => 'none',
+		'priority' => 15,
+		'choices'  => array(
+			'none'   => __( 'No shadow', 'niche-blog' ),
+			'soft'   => __( 'Soft shadow', 'niche-blog' ),
+			'strong' => __( 'Strong shadow', 'niche-blog' ),
+		),
+	),
+	'btn_spacing' => array(
+		'label'    => __( 'Letter spacing', 'niche-blog' ),
+		'default'  => 'normal',
+		'priority' => 33,
+		'choices'  => array(
+			'normal' => __( 'Normal', 'niche-blog' ),
+			'wide'   => __( 'Wide', 'niche-blog' ),
+		),
+	),
+	'btn_weight' => array(
+		'label'    => __( 'Text weight', 'niche-blog' ),
+		'default'  => '700',
+		'priority' => 31,
+		'choices'  => array(
+			'500' => __( 'Medium', 'niche-blog' ),
+			'600' => __( 'Semi-bold', 'niche-blog' ),
+			'700' => __( 'Bold', 'niche-blog' ),
+			'800' => __( 'Extra bold', 'niche-blog' ),
+		),
+	),
+);
+
+foreach ( $niche_blog_button_selects as $niche_blog_button_id => $niche_blog_button ) {
+	$wp_customize->add_setting(
+		$niche_blog_button_id,
+		array(
+			'default'           => $niche_blog_button['default'],
+			'sanitize_callback' => 'niche_blog_sanitize_select',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		$niche_blog_button_id,
+		array(
+			'label'       => $niche_blog_button['label'],
+			'description' => isset( $niche_blog_button['description'] ) ? $niche_blog_button['description'] : '',
+			'section'     => 'nb_section_buttons',
+			'type'        => 'select',
+			'choices'     => $niche_blog_button['choices'],
+			'priority'    => $niche_blog_button['priority'],
+		)
+	);
+}
+
+$wp_customize->add_setting(
+	'btn_uppercase',
+	array(
+		'default'           => false,
+		'sanitize_callback' => 'niche_blog_sanitize_checkbox',
+		'transport'         => 'refresh',
+	)
+);
+$wp_customize->add_control(
+	'btn_uppercase',
+	array(
+		'label'    => __( 'Uppercase text', 'niche-blog' ),
+		'section'  => 'nb_section_buttons',
+		'type'     => 'checkbox',
+		'priority' => 32,
+	)
+);
 
 /* -------------------------------------------------------------------------
  * Merged panel sections

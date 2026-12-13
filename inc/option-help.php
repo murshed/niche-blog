@@ -77,6 +77,17 @@ function niche_blog_get_option_help() {
 		'archive_image_shape'     => array( __( 'The shape of featured images on cards: landscape, square, portrait and more.', 'niche-blog' ), __( 'A consistent shape makes grids look tidy.', 'niche-blog' ) ),
 		'image_radius'            => array( __( 'The corner rounding of images across the site.', 'niche-blog' ), __( 'Match image corners to your card style.', 'niche-blog' ) ),
 
+		// Buttons.
+		'btn_style'               => array( __( 'Filled buttons have a solid color. Outlined buttons show only a border and fill in on hover.', 'niche-blog' ), __( 'Pick the one that suits your design.', 'niche-blog' ) ),
+		'btn_shape'               => array( __( 'The corner shape of every button: square, slightly rounded, rounded or pill.', 'niche-blog' ), __( 'Match your buttons to the rest of your design.', 'niche-blog' ) ),
+		'btn_size'                => array( __( 'How big buttons are: the space around the label.', 'niche-blog' ), __( 'Larger buttons are easier to tap on a phone.', 'niche-blog' ) ),
+		'btn_border'              => array( __( 'The border around every button. Filled and outlined buttons share it, so they stay the same size.', 'niche-blog' ), __( 'Keeps filled and outlined buttons looking like a pair.', 'niche-blog' ) ),
+		'btn_hover'               => array( __( 'What a button does when the pointer is over it: nothing, darken, lift up or grow slightly.', 'niche-blog' ), __( 'Gives instant feedback that the button can be clicked.', 'niche-blog' ) ),
+		'btn_shadow'              => array( __( 'Adds a soft or strong shadow under every button.', 'niche-blog' ), __( 'Makes buttons stand out from the page.', 'niche-blog' ) ),
+		'btn_spacing'             => array( __( 'The space between the letters of a button label.', 'niche-blog' ), __( 'Wide spacing gives a lighter, more modern look.', 'niche-blog' ) ),
+		'btn_weight'              => array( __( 'How heavy the button text looks.', 'niche-blog' ), __( 'Bolder text stands out on busy pages.', 'niche-blog' ) ),
+		'btn_uppercase'           => array( __( 'Writes every button label in capital letters.', 'niche-blog' ), __( 'A stronger call to action, if it suits your style.', 'niche-blog' ) ),
+
 		// Content & Links, Announcement.
 		'show_back_to_top'        => array( __( 'Shows a floating button that scrolls back to the top.', 'niche-blog' ), __( 'Saves scrolling on long articles and archives.', 'niche-blog' ) ),
 		'heading_anchors'         => array( __( 'Adds a link icon next to headings so a section can be linked to directly.', 'niche-blog' ), __( 'Great for long guides that readers want to share by section.', 'niche-blog' ) ),

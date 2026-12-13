@@ -150,6 +150,12 @@ $niche_blog_layout = array(
 		'description' => __( 'Shape, corners and loading for the images on your site.', 'niche-blog' ),
 		'controls'    => array(),
 	),
+	'nb_section_buttons'      => array(
+		'priority'    => 27,
+		'title'       => __( 'Buttons', 'niche-blog' ),
+		'description' => __( 'One look for every button: filled and outlined buttons in posts and pages, forms, comments and search share the same shape, size and text style.', 'niche-blog' ),
+		'controls'    => array(),
+	),
 	'section_announcement'    => array(
 		'priority'    => 34,
 		'title'       => __( 'Announcement Bar', 'niche-blog' ),

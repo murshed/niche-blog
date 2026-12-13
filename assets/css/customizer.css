@@ -13,9 +13,9 @@
 /* Theme panel header. */
 #customize-controls .wp-full-overlay-sidebar-content #accordion-panel-theme_option_panel > h3.accordion-section-title {
 	box-sizing: border-box;
-	margin: 12px 12px 6px;
+	margin: 1px 1px 6px;
 	border: 0;
-	border-radius: 14px;
+	border-radius: 2px;
 	background: linear-gradient(135deg, #111827 0%, #243b6b 100%);
 	box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
 }
@@ -25,7 +25,7 @@
 	box-sizing: border-box;
 	width: 100%;
 	padding: 16px 18px 16px 46px;
-	border-radius: 14px;
+	border-radius: 2px;
 	color: #ffffff;
 	font-size: 14px;
 	font-weight: 700;
@@ -1077,3 +1077,84 @@
 
 #customize-controls .customize-control.nb-in-group.nb-group-first::before { top: -8px; border-top-left-radius: 0; }
 #customize-controls .customize-control.nb-in-group.nb-group-last::before { bottom: 0; }
+
+/* ---- Reset icon: a small undo icon on the right of the option title ---------- */
+#customize-controls .wp-full-overlay-sidebar-content #customize-theme-controls .customize-control-title.has-reset {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+#customize-controls .customize-control .nb-field-reset.nb-field-reset-icon {
+	order: 1;
+	float: none;
+	flex: 0 0 auto;
+	display: inline-grid;
+	place-items: center;
+	width: 20px;
+	height: 20px;
+	margin: 0 0 0 auto;
+	padding: 0;
+	border: 1px solid #c7d2e6;
+	border-radius: 50%;
+	background: #fff;
+	color: #4b5d7a;
+	line-height: 1;
+	cursor: pointer;
+}
+
+#customize-controls .customize-control .nb-field-reset.nb-field-reset-icon[hidden] { display: none; }
+#customize-controls .customize-control .nb-field-reset.nb-field-reset-icon .dashicons { width: 12px; height: 12px; font-size: 12px; }
+
+#customize-controls .customize-control .nb-field-reset.nb-field-reset-icon:hover,
+#customize-controls .customize-control .nb-field-reset.nb-field-reset-icon:focus-visible {
+	border-color: #2563eb;
+	background: #2563eb;
+	color: #fff;
+	outline: 0;
+}
+
+#customize-controls .has-reset .nb-help-btn { order: 2; margin-left: 0; }
+#customize-controls .has-reset .nb-pro-badge { order: 3; margin-left: 0; }
+#customize-controls .has-reset:not(:has(.nb-field-reset:not([hidden]))) .nb-help-btn { margin-left: auto; }
+
+/* ---- PRO card (free theme only) ---- */
+#customize-controls .nb-pro-card { position: relative; display: grid; gap: 8px; margin: 14px 0 4px; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #312e81, #4338ca 55%, #1d4ed8); color: #e0e7ff; box-shadow: 0 8px 20px rgba(49, 46, 129, .3); font-style: normal; }
+#customize-controls .nb-pro-card-badge { justify-self: start; padding: 1px 9px; border-radius: 999px; background: #f79009; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .06em; line-height: 18px; }
+#customize-controls .nb-pro-card-title { color: #fff; font-size: 16px; line-height: 1.3; }
+#customize-controls .nb-pro-card-text { color: #e0e7ff; font-size: 12px; line-height: 1.5; }
+#customize-controls .nb-pro-card-list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; }
+#customize-controls .nb-pro-card-list li { position: relative; margin: 0; padding-left: 20px; color: #fff; font-size: 12px; line-height: 1.45; }
+#customize-controls .nb-pro-card-list li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: #fde68a; font-weight: 800; }
+#customize-controls .nb-pro-card .nb-pro-card-cta { justify-self: stretch; margin-top: 4px; padding: 4px 12px; border: 0; background: #fff; color: #312e81; font-weight: 800; text-align: center; text-shadow: none; box-shadow: 0 4px 12px rgba(15, 23, 42, .25); }
+#customize-controls .nb-pro-card .nb-pro-card-cta:hover { background: #fef3c7; color: #312e81; }
+#customize-controls .nb-pro-card .nb-pro-card-cta:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
+.nb-pro-card-shot { display: block; position: relative; margin: 10px 0 12px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.35); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.nb-pro-card-shot img { display: block; width: 100%; height: auto; }
+.nb-pro-card-shot span { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.65); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
+#customize-controls .nb-pro-card { gap: 6px; margin: 10px 0 2px; padding: 10px 12px; border-radius: 10px; box-shadow: 0 4px 12px rgba(49, 46, 129, .25); }
+#customize-controls .nb-pro-card-head { display: flex; align-items: center; gap: 8px; }
+#customize-controls .nb-pro-card-title { flex: 1; font-size: 13px; }
+#customize-controls .nb-pro-card .nb-pro-card-cta { display: inline-block; flex: none; margin: 0; padding: 2px 12px; border-radius: 999px; background: #fff; color: #312e81; font-size: 12px; font-weight: 800; line-height: 20px; text-decoration: none; box-shadow: none; }
+#customize-controls .nb-pro-card-more summary { cursor: pointer; color: #c7d2fe; font-size: 12px; list-style: none; padding: 2px 0; }
+#customize-controls .nb-pro-card-more summary::-webkit-details-marker { display: none; }
+#customize-controls .nb-pro-card-more summary::after { content: " \25BE"; }
+#customize-controls .nb-pro-card-more[open] summary::after { content: " \25B4"; }
+#customize-controls .nb-pro-card-more[open] summary { margin-bottom: 6px; }
+#customize-controls .nb-pro-card-more .nb-pro-card-text { display: block; margin-bottom: 4px; }
+#customize-controls .nb-pro-card-more .nb-when-open,
+#customize-controls .nb-pro-card-more[open] .nb-when-closed { display: none; }
+#customize-controls .nb-pro-card-more[open] .nb-when-open { display: inline; }
+
+/* Locked PRO group note (free theme only). */
+#customize-controls .nb-pro-note { position: relative; padding: 12px 12px 12px 14px; border: 1px dashed #c7d2fe; border-left: 3px solid #4f46e5; border-radius: 10px; background: #f5f7ff; }
+#customize-controls .nb-pro-note-lock { position: absolute; top: 10px; right: 10px; color: #4338ca; }
+#customize-controls .nb-pro-note .customize-control-title { margin-right: 24px; }
+#customize-controls .nb-pro-note-badge { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 4px; background: #4f46e5; color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .06em; line-height: 16px; vertical-align: middle; }
+#customize-controls .nb-pro-note-link { margin-top: 8px; }
+
+/* Buy button inside the PRO card. */
+#customize-controls .nb-pro-card .nb-pro-card-buy { display: block; margin-top: 10px; padding: 9px 14px; border-radius: 8px; background: #fff; color: #312e81; font-size: 13px; font-weight: 800; text-align: center; text-decoration: none; box-shadow: 0 6px 16px rgba(15, 23, 42, .25); transition: transform .15s ease, background .15s ease; }
+#customize-controls .nb-pro-card .nb-pro-card-buy:hover { background: #fef3c7; color: #312e81; transform: translateY(-1px); }
+#customize-controls .nb-pro-card .nb-pro-card-buy:focus-visible { outline: 3px solid #fde68a; outline-offset: 2px; }
+

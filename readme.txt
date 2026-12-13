@@ -6,7 +6,7 @@ Requires PHP: 7.4
 Tested up to: 6.9
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Stable tag: 1.6.1
+Stable tag: 1.6.2
 
 == Description ==
 
@@ -157,17 +157,28 @@ Source: https://github.com/WPTT/webfont-loader
 
 == Changelog ==
 
-= 1.6.1 =
-* New: Page Layout & Sidebars now holds Maximum Content Width, a container style for the blog, single posts, archives and pages (PRO), and the sidebar positions, grouped under clear headings.
+= 1.6.2 =
+* Improved: Page Layout & Sidebars options are grouped under clear headings.
 * Improved: Customizer options re-ordered and grouped with headings in Colors & Design, Header, Blog & Archives, Single Posts and Performance.
-* Changed: without the PRO plugin, the theme shows no PRO notes, upgrade cards, locked options or PRO tab in the Customizer or the dashboard. PRO options appear only after the plugin is activated.
-* New: PRO options carry a small PRO badge in the Customizer.
+* Changed: "Site is published by" now defaults to A person (existing choices are kept). The dashboard has a new Site health checklist tab.
 * New: Customizer info buttons. A small "i" next to each visual option opens a popup explaining what the option does and why to use it, with a preview picture.
 * Improved: Customizer group headings are now compact, with no extra white space above or below.
-* Fixed: the Customizer no longer hangs with Niche Blog PRO active. The custom color options now use the WordPress color control, which loads the color picker script they need.
+* Fixed: the custom color options now use the WordPress color control, which loads the color picker script they need.
 * Fixed: the main content area was stretching across the whole screen on wide displays. It now respects the content width again (1200 px by default).
-* Fixed: Maximum Content Width and Page Container Width now change the width of the main content, not only the header and footer.
-* Changed: Maximum Content Width is now a PRO option. The free theme keeps the default 1200 px width.
+* Fixed: with Images > "Original proportions (no cropping)", featured images from the second row down no longer get a tall blank gap above and below them.
+* Changed: groups of options that need the extension plugin are shown as one locked note per group in the Customizer.
+* Changed: Images > Site Image Shape now offers Theme default, Wide 16:9 and Square 1:1.
+* New: Buttons page in the Customizer with corner shape, size, border thickness, text weight and uppercase. Filled and outlined buttons now share one shape, size and border, so they look like a pair.
+* New: Buttons > Button style switches the buttons in forms, comments and search between filled and outlined.
+* New: Buttons > hover effect (none, darken, lift, grow), shadow and letter spacing.
+* Fixed: filled and outlined block buttons now use the same accent colors by default.
+* New: a plugin suggestion card (Editor UI Tools, Rhino Portfolio, OpenCode AI Provider, and two WooCommerce helpers when WooCommerce is installed) with one-click Install and Activate. It shows in a dismissible notice that stays until it is closed (a "Plugin installer message" checkbox under Screen Options on the Dashboard and Plugins screens switches it off and on), on the Niche Blog page, and on the new Appearance > Plugin Installer page.
+* New: redesigned Niche Blog dashboard with a welcome hero (site health ring, features enabled, AI readiness, quick actions), call-to-action tiles, colored section cards and a sticky sidebar.
+* Fixed: block buttons no longer change their background and text color on hover. Before, an outlined button could turn white on white and a colored button could switch to the accent color, hiding the label.
+* Fixed: outlined buttons now show a soft tint of their own color on hover, with the text and border unchanged, so the hover works for any button color and the label never disappears.
+* Fixed: text and buttons in a single post touched the left and right edge of the post card; the content now has side spacing that lines up with the title.
+* Fixed: a post or page that holds only buttons squeezed its content into a narrow column, so the buttons wrapped into tall, thin shapes.
+* Fixed: filled and outlined buttons had different padding, border and corner shapes.
 * Fixed: tag links in the single post footer now have even spacing between them and wrap neatly on small screens.
 
 = 1.6.0 =

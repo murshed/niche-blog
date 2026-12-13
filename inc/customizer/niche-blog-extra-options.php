@@ -29,7 +29,7 @@ if ( ! function_exists( 'niche_blog_sanitize_publisher_type' ) ) {
 	 * @return string
 	 */
 	function niche_blog_sanitize_publisher_type( $value ) {
-		return in_array( $value, array( 'organization', 'person' ), true ) ? $value : 'organization';
+		return in_array( $value, array( 'organization', 'person' ), true ) ? $value : 'person';
 	}
 }
 
@@ -159,7 +159,7 @@ niche_blog_add_checkbox_option( $wp_customize, 'seo_meta', 'section_seo_ai', __(
 $wp_customize->add_setting(
 	'seo_publisher_type',
 	array(
-		'default'           => 'organization',
+		'default'           => 'person',
 		'sanitize_callback' => 'niche_blog_sanitize_publisher_type',
 	)
 );

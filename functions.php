@@ -603,6 +603,8 @@ if ( is_admin() ) {
 	require get_theme_file_path( 'inc/admin-dashboard.php' );
 	require get_theme_file_path( 'inc/admin-settings.php' );
 	require get_theme_file_path( 'inc/about-developer.php' );
+	require get_theme_file_path( 'inc/admin-notice.php' );
+	require get_theme_file_path( 'inc/plugin-suggestions.php' );
 }
 
 /**
